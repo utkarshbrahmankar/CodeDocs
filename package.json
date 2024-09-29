@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@chakra-ui/react": "^2.8.2",
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "codemirror": "^6.0.1",
+    "firebase": "^10.13.2",
+    "framer-motion": "^11.9.0",
+    "uuid": "^10.0.0"
+  }
+}
