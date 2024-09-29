@@ -1,83 +1,125 @@
-## Data Structure Documentation
+##  Count Primes Documentation
 
-This document details the structure and functionality of a data structure used within a Python application. The structure is designed to hold a collection of data points and nested objects.
+This document provides an in-depth explanation of the `countPrimes` function, which implements the Sieve of Eratosthenes algorithm to efficiently count the number of prime numbers less than a given integer `n`. 
 
-### Structure Overview
+**Overview**
 
-The data structure is a Python dictionary with the following keys:
+The `countPrimes` function is designed to calculate the number of prime numbers within a specified range. It leverages the Sieve of Eratosthenes algorithm, a highly efficient method for finding prime numbers within a given range.
 
-- **`bow`**:  A boolean value.  Indicates whether the structure contains a specific type of data.
-- **`darkness`**: An integer value representing a specific measurement or value.
-- **`proper`**: A string value, likely describing a characteristic or state.
-- **`worse`**: An integer value.
-- **`see`**: A nested dictionary containing a collection of values and nested data.
-    - **`these`**: A list containing a mix of integer, boolean, and float values, as well as a string.
-    - **`star`**: A string value.
-    - **`chief`**: A string value.
-    - **`sugar`**: A boolean value.
-    - **`straight`**: A string value.
-    - **`cake`**: A boolean value.
-- **`tree`**: An integer value.
+**Code Structure**
 
-### Usage Examples
+The code consists of two primary parts:
 
-The following code demonstrates how to create and access the data structure.
+1. **`Solution` Class:** Contains the `countPrimes` function, which performs the prime number counting.
+2. **`main` Function:**  Provides test cases to illustrate the functionality of `countPrimes`.
 
-**1. Creating the Data Structure:**
+**`Solution` Class**
 
-```python
-data = {
-    "bow": False,
-    "darkness": -237410322,
-    "proper": "raw",
-    "worse": -362431767,
-    "see": {
-        "these": [
-            837885626,
-            1384841275,
-            -1010534414,
-            True,
-            -853054658.3094907,
-            "spoken"
-        ],
-        "star": "ocean",
-        "chief": "agree",
-        "sugar": False,
-        "straight": "matter",
-        "cake": True
-    },
-    "tree": 1877080137
+```c++
+class Solution {
+public:
+    int countPrimes(int n) {
+        if (n <= 2) {
+            return 0;
+        }
+        vector<bool> arr(n, true);
+        int count = 0;
+
+        arr[0] = arr[1] = false; // 0 and 1 are not primes
+
+        for (int i = 2; i < n; i++) {
+            if (arr[i]) {
+                count++;
+                // Mark all multiples of i as not prime
+                for (int j = i * i; j < n; j += i) {
+                    arr[j] = false;
+                }
+            }
+        }
+        return count;
+    }
+};
+```
+
+**`countPrimes` Function**
+
+- **Input:** An integer `n`.
+- **Output:** An integer representing the count of prime numbers less than `n`.
+
+**Explanation:**
+
+1. **Initialization:**
+   - Checks if `n` is less than or equal to 2. If so, it returns 0 as there are no prime numbers less than or equal to 2.
+   - Creates a boolean vector `arr` of size `n`, initializing all elements to `true`. This vector will be used to keep track of prime numbers.
+   - Sets `arr[0]` and `arr[1]` to `false` because 0 and 1 are not prime numbers.
+
+2. **Sieve of Eratosthenes:**
+   - Iterates through the numbers from 2 to `n-1` (inclusive).
+   - For each number `i`:
+     - If `arr[i]` is `true`, it means `i` is a prime number.
+     - Increment `count` to include this prime number.
+     - Mark all multiples of `i` as not prime by setting `arr[j]` to `false`, where `j` is a multiple of `i` within the range of `n`.
+
+3. **Return Count:**
+   - After iterating through all numbers, the function returns the final `count` of prime numbers.
+
+**`main` Function**
+
+```c++
+int main() {
+    Solution solution;
+    
+    // Test case 1
+    int n1 = 10;
+    cout << "Number of primes less than " << n1 << " is: " << solution.countPrimes(n1) << endl;
+
+    // Test case 2
+    int n2 = 0;
+    cout << "Number of primes less than " << n2 << " is: " << solution.countPrimes(n2) << endl;
+
+    // Test case 3
+    int n3 = 1;
+    cout << "Number of primes less than " << n3 << " is: " << solution.countPrimes(n3) << endl;
+
+    // Test case 4
+    int n4 = 30;
+    cout << "Number of primes less than " << n4 << " is: " << solution.countPrimes(n4) << endl;
+
+    return 0;
 }
-
 ```
 
-**2. Accessing Values:**
+**Test Cases:**
 
-```python
-# Accessing the 'bow' value
-print(data["bow"])  # Output: False
+- **Test Case 1:** `n = 10`: Expected output: `4` (primes less than 10 are 2, 3, 5, 7).
+- **Test Case 2:** `n = 0`: Expected output: `0` (no primes less than 0).
+- **Test Case 3:** `n = 1`: Expected output: `0` (no primes less than 1).
+- **Test Case 4:** `n = 30`: Expected output: `10` (primes less than 30 are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29).
 
-# Accessing the 'see' nested dictionary
-print(data["see"]["star"])  # Output: ocean
+**Time Complexity:**
 
-# Accessing an element in the 'these' list
-print(data["see"]["these"][4])  # Output: -853054658.3094907
+The algorithm has a time complexity of O(n log log n), which is significantly more efficient than checking each number individually for primality.
+
+**Example Usage:**
+
+```c++
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// ... (Solution class definition from above) ...
+
+int main() {
+    Solution solution;
+    int n = 100;
+    int primeCount = solution.countPrimes(n);
+    cout << "Number of primes less than " << n << ": " << primeCount << endl;
+    return 0;
+}
 ```
 
-**3. Modifying Values:**
+**Output:**
 
-```python
-data["darkness"] = 100
-data["see"]["straight"] = "changed"
-
-print(data) 
 ```
-
-### Additional Information
-
-- This data structure can be used to represent various types of data, potentially related to different domains.
-- The `see` dictionary appears to contain a collection of attributes or values, possibly related to a specific object or concept.
-- The specific meaning and purpose of the keys and values within the structure may be application-specific.
-
-This documentation provides a basic understanding of the structure and its usage.  Further context or detailed information regarding the application or domain may be needed to fully interpret and utilize this data structure. 
-
+Number of primes less than 100: 25
+```
