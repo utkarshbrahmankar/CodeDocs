@@ -24,7 +24,7 @@ const theme = extendTheme({
   },
 });
 
-const code = () => {
+const Colab = () => {
   const [login, setlogin] = useState(true);
   const [username, setusername] = useState("");
   const [roomid, setroomid] = useState("");
@@ -58,4 +58,4 @@ const code = () => {
   );
 };
 
-export default code;
+export default Colab;

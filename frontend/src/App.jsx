@@ -1,16 +1,20 @@
-/* eslint-disable no-unused-vars */
-import { useState } from 'react'
-import CodeUploader from './components/CodeUploader.jsx'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import CodeUploader from './components/CodeUploader.jsx';
+import Home from './components/Home.jsx';
+import Colab from './components/Colab.jsx'
+
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <CodeUploader />
-    </>
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/upload" element={<CodeUploader />} />
+        <Route path="/collab" element={<Colab />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;

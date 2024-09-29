@@ -11,7 +11,7 @@ import { java } from '@codemirror/lang-java';
 import { cpp } from '@codemirror/lang-cpp';
 import { executeCode } from '../api.js';
 import { ref, onValue, set } from 'firebase/database';
-import { database } from './firebaseConfig';
+import { database } from '../firebaseConfig.js';
 import { ColorRing } from 'react-loader-spinner';
 import { CODE_SNIPPETS } from '../constants.js';
 // import { Spinner } from '@chakra-ui/react/dist/index.js';
