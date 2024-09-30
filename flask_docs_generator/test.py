@@ -1,13 +1,14 @@
-import google.generativeai as genai
+import asyncio
 
-# Correct API key configuration (replace with your actual key)
-genai.configure(api_key="enter your api here")
+async def my_async_function():
+    print("Starting function")
+    await asyncio.sleep(10)  # Simulate an async task like I/O operation
+    print("Function executed")
 
-# Load the generative model
-model = genai.GenerativeModel("gemini-1.5-flash")
+async def call_function():
+    print("Before function")
+    await my_async_function()  # This will pause execution until the function is complete
+    print("After function")
 
-# Generate content
-response = model.generate_content("Write a story about a magic backpack.")
-
-# Print the response
-print(response.text)
+# To run it
+asyncio.run(call_function())

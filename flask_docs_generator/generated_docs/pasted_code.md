@@ -1,125 +1,112 @@
-##  Count Primes Documentation
+## Documentation for `server.js` 
 
-This document provides an in-depth explanation of the `countPrimes` function, which implements the Sieve of Eratosthenes algorithm to efficiently count the number of prime numbers less than a given integer `n`. 
+This document provides a comprehensive guide to the `server.js` file, which serves as the backend for a documentation generation service. It utilizes Express.js for routing and Axios for communication with a Flask API that handles the actual documentation generation.
 
-**Overview**
+### Overview
 
-The `countPrimes` function is designed to calculate the number of prime numbers within a specified range. It leverages the Sieve of Eratosthenes algorithm, a highly efficient method for finding prime numbers within a given range.
+The `server.js` file sets up an Express.js server that listens on port 3001. It provides a single endpoint `/api/generate-docs` to receive code snippets, forward them to the Flask API, and save the generated documentation locally. 
 
-**Code Structure**
+**Key Features:**
 
-The code consists of two primary parts:
+* **CORS:** Allows requests from a frontend application running on port 5173.
+* **JSON Body Parsing:** Handles JSON payloads from the frontend.
+* **Documentation Generation:**  Receives code snippets, forwards them to the Flask API, and saves the generated documentation as an `.md` file in the `generated_docs` folder. 
 
-1. **`Solution` Class:** Contains the `countPrimes` function, which performs the prime number counting.
-2. **`main` Function:**  Provides test cases to illustrate the functionality of `countPrimes`.
+### Code Structure
 
-**`Solution` Class**
+**1. Imports and Initialization:**
 
-```c++
-class Solution {
-public:
-    int countPrimes(int n) {
-        if (n <= 2) {
-            return 0;
-        }
-        vector<bool> arr(n, true);
-        int count = 0;
+-  Imports necessary modules:
+    - `express`: For creating and configuring the Express.js server.
+    - `axios`: For making HTTP requests to the Flask API.
+    - `cors`: For enabling CORS to allow requests from the frontend.
+    - `dotenv`: For loading environment variables.
+    - `fs`: For file system operations (reading and writing files).
+    - `path`: For working with file paths.
+    - `fileURLToPath`: For resolving the __dirname path in ES modules.
+- Loads environment variables from the `.env` file in the `env` directory.
+- Defines the __dirname variable, which is used to determine the directory where the file is located.
+- Creates an Express.js application instance (`app`).
+- Sets the port for the server to 3001.
 
-        arr[0] = arr[1] = false; // 0 and 1 are not primes
+**2. CORS Configuration:**
 
-        for (int i = 2; i < n; i++) {
-            if (arr[i]) {
-                count++;
-                // Mark all multiples of i as not prime
-                for (int j = i * i; j < n; j += i) {
-                    arr[j] = false;
-                }
-            }
-        }
-        return count;
-    }
-};
+- Enables CORS to allow requests from the frontend application at `http://localhost:5173`.
+- Allows the frontend application to send credentials (like cookies) in the request.
+
+**3. JSON Body Parsing:**
+
+- Enables the parsing of JSON data in the request body using `express.json()`.
+
+**4. `/api/generate-docs` Route:**
+
+- Defines a POST route at `/api/generate-docs`.
+- Receives the code snippet (`codeText`) from the request body.
+- Performs validation to ensure the code snippet is provided.
+- Makes an HTTP POST request to the Flask API (`http://localhost:5000/generate-docs`) with the code snippet.
+- Sets the response type to `stream` to handle the generated documentation as a file stream. 
+- Saves the received file stream in the `generated_docs` folder with a unique filename (using a timestamp).
+- Returns a JSON response indicating the success or failure of the operation, including the path to the saved file (if successful). 
+
+**5. Server Start:**
+
+- Starts the Express.js server and listens on the specified port (3001).
+
+### Example Usage
+
+**1. Frontend Request:**
+
+```javascript
+const codeSnippet = "```python\n# This is a Python code snippet\nprint('Hello, world!')\n```";
+
+const response = await fetch('http://localhost:3001/api/generate-docs', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ code: codeSnippet }),
+});
+
+const data = await response.json();
+console.log(data);
 ```
 
-**`countPrimes` Function**
+**2. Server Response (Success):**
 
-- **Input:** An integer `n`.
-- **Output:** An integer representing the count of prime numbers less than `n`.
-
-**Explanation:**
-
-1. **Initialization:**
-   - Checks if `n` is less than or equal to 2. If so, it returns 0 as there are no prime numbers less than or equal to 2.
-   - Creates a boolean vector `arr` of size `n`, initializing all elements to `true`. This vector will be used to keep track of prime numbers.
-   - Sets `arr[0]` and `arr[1]` to `false` because 0 and 1 are not prime numbers.
-
-2. **Sieve of Eratosthenes:**
-   - Iterates through the numbers from 2 to `n-1` (inclusive).
-   - For each number `i`:
-     - If `arr[i]` is `true`, it means `i` is a prime number.
-     - Increment `count` to include this prime number.
-     - Mark all multiples of `i` as not prime by setting `arr[j]` to `false`, where `j` is a multiple of `i` within the range of `n`.
-
-3. **Return Count:**
-   - After iterating through all numbers, the function returns the final `count` of prime numbers.
-
-**`main` Function**
-
-```c++
-int main() {
-    Solution solution;
-    
-    // Test case 1
-    int n1 = 10;
-    cout << "Number of primes less than " << n1 << " is: " << solution.countPrimes(n1) << endl;
-
-    // Test case 2
-    int n2 = 0;
-    cout << "Number of primes less than " << n2 << " is: " << solution.countPrimes(n2) << endl;
-
-    // Test case 3
-    int n3 = 1;
-    cout << "Number of primes less than " << n3 << " is: " << solution.countPrimes(n3) << endl;
-
-    // Test case 4
-    int n4 = 30;
-    cout << "Number of primes less than " << n4 << " is: " << solution.countPrimes(n4) << endl;
-
-    return 0;
+```json
+{
+  "message": "File saved successfully",
+  "filePath": "/path/to/generated_docs/documentation_1679417600000.md"
 }
 ```
 
-**Test Cases:**
+**3. Server Response (Error):**
 
-- **Test Case 1:** `n = 10`: Expected output: `4` (primes less than 10 are 2, 3, 5, 7).
-- **Test Case 2:** `n = 0`: Expected output: `0` (no primes less than 0).
-- **Test Case 3:** `n = 1`: Expected output: `0` (no primes less than 1).
-- **Test Case 4:** `n = 30`: Expected output: `10` (primes less than 30 are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29).
-
-**Time Complexity:**
-
-The algorithm has a time complexity of O(n log log n), which is significantly more efficient than checking each number individually for primality.
-
-**Example Usage:**
-
-```c++
-#include <iostream>
-#include <vector>
-using namespace std;
-
-// ... (Solution class definition from above) ...
-
-int main() {
-    Solution solution;
-    int n = 100;
-    int primeCount = solution.countPrimes(n);
-    cout << "Number of primes less than " << n << ": " << primeCount << endl;
-    return 0;
+```json
+{
+  "error": "No code provided"
 }
 ```
 
-**Output:**
+### Design Considerations
 
-```
-Number of primes less than 100: 25
-```
+**Architecture:**
+
+- **Microservice Architecture:** The server acts as a lightweight microservice responsible for receiving requests, forwarding data to the Flask API, and managing file storage.
+- **Separation of Concerns:** The server focuses on routing, request handling, and file management, leaving the complex documentation generation logic to the specialized Flask API.
+
+**Data Flow:**
+
+1. Frontend sends a code snippet to the server.
+2. Server receives the code snippet and forwards it to the Flask API.
+3. Flask API generates documentation and sends it back to the server as a file stream.
+4. Server saves the file stream locally in the `generated_docs` folder.
+5. Server returns a response to the frontend indicating the success or failure of the operation.
+
+###  Notes and Best Practices
+
+- **Error Handling:**  The code implements basic error handling to catch potential issues during request forwarding and file saving. However, more robust error handling with detailed error messages and logging is recommended for production environments.
+- **File Storage:** The `generated_docs` folder is used for local file storage.  Consider using a more robust file storage solution like a database or cloud storage in a production environment.
+- **Security:**  The server handles user-provided code, which could potentially contain malicious code. Proper input validation and sanitization are essential to prevent security vulnerabilities.
+- **Environment Variables:** Environment variables (`PORT`, Flask API endpoint, etc.) are used to configure the application. This ensures flexibility and avoids hardcoding sensitive information in the code.
+
+This documentation provides a comprehensive understanding of the `server.js` file, its functionalities, and how it integrates with the Flask API. It helps developers understand the underlying architecture and design principles, while providing practical examples and insights for using and enhancing the code.
+

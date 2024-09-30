@@ -1,72 +1,18 @@
-// import express from 'express';
-// import axios from 'axios';
-// import cors from 'cors';
-// import dotenv from 'dotenv';
-// import multer from 'multer';  // Multer for file handling
-// import fs from 'fs';
-// import FormData from 'form-data';
-
-// dotenv.config({
-//   path: './env',
-// });
-
-// const app = express();
-// const PORT = 3001;
-
-// // CORS configuration
-// app.use(
-//   cors({
-//     origin: 'http://localhost:5173',
-//     credentials: true,
-//   })
-// );
-
-// // Multer configuration to store uploaded files temporarily in memory
-// const upload = multer({ dest: 'uploads/' });
-
-// // Route for generating docs
-// app.post('/api/generate-docs', upload.single('code'), async (req, res) => {
-//     console.log("server.js hit");
-
-//     if (!req.file) {
-//         return res.status(400).json({ error: "No file uploaded" });
-//     }
-
-//     try {
-//         // Create a new FormData instance to append the file data
-//         const formData = new FormData();
-//         formData.append('code', fs.createReadStream(req.file.path));  // Read the uploaded file
-
-//         // Proxying the request to the Flask API
-//         const response = await axios.post('http://localhost:5000/generate-docs', formData, {
-//             headers: { ...formData.getHeaders() },  // Include multipart form data headers
-//         });
-
-//         // Remove the file after forwarding it
-//         fs.unlinkSync(req.file.path);
-
-//         // Send response back to the client
-//         res.json(response.data);
-//     } catch (error) {
-//         console.error('Error forwarding request to Flask:', error.message);
-//         res.status(500).json({ error: error.message });
-//     }
-// });
-
-// // Start the server
-// app.listen(PORT, () => {
-//   console.log(`Server is running on port ${PORT}`);
-// });
-
-
 import express from 'express';
 import axios from 'axios';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';  // Needed to define __dirname
 
 dotenv.config({
   path: './env',
 });
+
+// Define __dirname manually in ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = 3001;
@@ -93,13 +39,39 @@ app.post('/api/generate-docs', async (req, res) => {
   }
 
   try {
-    // Forward the code text to the Flask API
+    // Forward the code text to the Flask API and expect a file stream in response
     const response = await axios.post('http://localhost:5000/generate-docs', { code: codeText }, {
       headers: { 'Content-Type': 'application/json' },
+      responseType: 'stream', // Expect a file stream in response
     });
 
-    // Send response back to the client
-    res.json(response.data);
+    // Define the directory and filename for saving the file locally
+    const dirPath = path.join(__dirname, 'generated_docs');
+    const fileName = `documentation_${Date.now()}.md`; // Unique filename with timestamp
+    const filePath = path.join(dirPath, fileName);
+
+    // Ensure the directory exists
+    if (!fs.existsSync(dirPath)) {
+      fs.mkdirSync(dirPath, { recursive: true });
+    }
+
+    // Pipe the response data (the file) into a local file
+    const writer = fs.createWriteStream(filePath);
+    response.data.pipe(writer);
+
+    // Listen for the end of the stream to confirm that the file was saved
+    writer.on('finish', () => {
+      console.log('File successfully saved:', filePath);
+
+      // Respond with the path to the saved file or a success message
+      res.json({ message: 'File saved successfully', filePath });
+    });
+
+    writer.on('error', (err) => {
+      console.error('Error saving file:', err);
+      res.status(500).json({ error: 'Error saving file' });
+    });
+
   } catch (error) {
     console.error('Error forwarding request to Flask:', error.message);
     res.status(500).json({ error: error.message });
