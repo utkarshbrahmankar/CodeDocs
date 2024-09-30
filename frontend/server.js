@@ -63,6 +63,7 @@ app.post('/api/generate-docs', async (req, res) => {
     writer.on('finish', () => {
       console.log('File successfully saved:', filePath);
 
+        
       // Respond with the path to the saved file or a success message
       res.json({ message: 'File saved successfully', filePath });
     });
