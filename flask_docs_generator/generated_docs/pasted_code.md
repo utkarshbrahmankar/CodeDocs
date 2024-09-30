@@ -1,115 +1,54 @@
-##  Documentation for React Component: Temp
+## Colab Component Documentation
 
-This documentation describes the functionality and implementation of the `Temp` React component. This component provides a user interface for showcasing sample code and allows users to copy it to their clipboard.
-
-**Purpose:**
+This document provides a comprehensive overview of the `Colab` component, a React component responsible for managing the user's login experience and transitioning to the code editor.
 
 The `Temp` component is designed to:
 
-- Display a code snippet within a visually appealing container.
-- Highlight the code snippet using syntax highlighting.
-- Allow users to copy the code to their clipboard with a simple click.
-- Provide visual feedback on successful copy actions.
+The `Colab` component acts as the entry point for the code collaboration application. It handles the following functionalities:
 
-**Key Features:**
+- **Login:** Displays a login form to authenticate users.
+- **Skip Login:** Allows users to bypass the login process and proceed directly to the code editor as a guest.
+- **Code Editor Transition:** Upon successful login or skipping the login process, the component renders the `CodeEditor` component, providing access to the collaborative code editing environment.
 
-- **Code Snippet Display:** The component displays a code snippet (currently C++) with syntax highlighting.
-- **Mouse Interaction:** The code snippet container reacts to mouse hover events, applying a shadow effect based on mouse position.
-- **Copy to Clipboard:** A button is provided to copy the code snippet to the user's clipboard.
-- **Copy Success Feedback:** A visual cue (text change) indicates successful copying.
+### Code Structure
 
-**Implementation:**
+The `Colab` component utilizes the following core elements:
 
-The `Temp` component uses the following React hooks:
+- **State Management:** The component uses the `useState` hook to manage the `login`, `username`, and `roomid` states.
+- **Conditional Rendering:** The `login` state determines whether to display the login form or the `CodeEditor`.
+- **Styling:** The component utilizes the `@chakra-ui/react` library for styling and layout.
+- **Login Component:** The `Login` component is responsible for handling the login form logic.
+- **Code Editor Component:** The `CodeEditor` component provides the collaborative code editing environment.
 
-- `useState`: To manage component state variables, including:
-    - `mousePosition`: Tracks mouse position within the window.
-    - `isHovered`: Indicates whether the mouse is hovering over the code container.
-    - `copySuccess`: Tracks whether the code has been successfully copied.
-- `useEffect`: To attach and detach event listeners for mouse movements.
+### Key Functions
 
-**Function Definitions:**
+The `Colab` component implements the following key functions:
 
-- **`handleMouseMove(event)`:**
-    - Updates the `mousePosition` state with the current mouse coordinates (`clientX`, `clientY`).
-- **`handleMouseEnter()`:**
-    - Sets the `isHovered` state to `true` when the mouse enters the code container.
-- **`handleMouseLeave()`:**
-    - Sets the `isHovered` state to `false` when the mouse leaves the code container.
-- **`copyToClipboard()`:**
-    - Asynchronously copies the `cppCode` to the user's clipboard using `navigator.clipboard.writeText`.
-    - Updates the `copySuccess` state to `true` on successful copy.
-    - Resets the `copySuccess` state to `false` after 8 seconds.
+- **`skipLogin()`:** This function sets the `login` state to `false`, sets the `username` to "Guest", and sets the `roomid` to "default-room". This effectively skips the login process and transitions the user to the code editor as a guest.
 
-**Usage:**
+### Usage Examples
 
-The `Temp` component can be used as follows:
+**Example 1: Login Flow**
 
-```javascript
-import Temp from './Temp';
-
-function MyComponent() {
-  return (
-    <div>
-      <Temp />
-    </div>
-  );
-}
+```jsx
+// User enters their username and room ID in the login form.
+// Upon successful login, the 'login' state is set to false, and the CodeEditor is displayed.
+<Colab /> 
 ```
 
-**Example 1: Default Usage:**
+**Example 2: Skip Login Flow**
 
-The `Temp` component is ready to use out of the box:
-
-```html
-<Temp />
+```jsx
+// User clicks the "Skip to Code Editor" button.
+// The 'skipLogin()' function is triggered, setting the 'login' state to false, and the CodeEditor is displayed with a default username and room ID.
+<Colab /> 
 ```
 
-This will render a code container with a C++ code snippet, a copy button, and the shadow effect.
+### Architecture & Design
 
-**Example 2: Changing the Code Snippet:**
+The `Colab` component follows a modular approach, separating the login logic from the code editor functionality. This separation promotes code reusability and maintainability. The component utilizes conditional rendering to dynamically switch between the login and code editor views based on the `login` state.
 
-You can customize the displayed code by modifying the `cppCode` variable:
+### Conclusion
 
-```javascript
-import Temp from './Temp';
+The `Colab` component serves as a user-friendly gateway to the code collaboration application, offering both login and skip login options for convenient access to the code editor. Its modular design and clear separation of functionalities ensure a smooth and efficient user experience.
 
-function MyComponent() {
-  const pythonCode = `def hello_world():
-  print("Hello, World!")`;
-
-  return (
-    <div>
-      <Temp cppCode={pythonCode} />
-    </div>
-  );
-}
-```
-
-This example will display a Python code snippet instead of C++.
-
-**Example 3: Adding Custom Styling:**
-
-You can apply custom styling to the `Temp` component by using CSS classes:
-
-```javascript
-import Temp from './Temp';
-
-function MyComponent() {
-  return (
-    <div>
-      <Temp className="my-custom-class" />
-    </div>
-  );
-}
-```
-
-Then, in your CSS file, you can define the `my-custom-class` to modify the component's appearance.
-
-**Additional Notes:**
-
-- The shadow effect is calculated based on mouse position relative to the window center.
-- The `copyToClipboard` function relies on browser APIs to access the clipboard. 
-- The component provides a simple and effective way to display and copy code snippets.
-
-This documentation provides a comprehensive overview of the `Temp` React component. It covers its purpose, key features, implementation, usage, and examples. It is intended to assist developers in understanding and utilizing this component effectively.

@@ -57,8 +57,6 @@ const Login = ({ setlogin, username, roomid, setusername, setroomid }) => {
                     <Button colorScheme="blue" onClick={handleLogin}>
                         Create
                     </Button>
-
-
                 </Stack>
             </Box>
         </>
