@@ -2,7 +2,7 @@
 
 This document provides a comprehensive overview of the `Colab` component, a React component responsible for managing the user's login experience and transitioning to the code editor.
 
-### Overview
+The `Temp` component is designed to:
 
 The `Colab` component acts as the entry point for the code collaboration application. It handles the following functionalities:
 

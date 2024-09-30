@@ -32,7 +32,7 @@ const CodeUploader = () => {
 
   return (
     <div>
-      <h2>Paste Code to Generate Documentation</h2>
+      <h2 className="text-2xl text-red-500 font-bold mb-4">Paste Code to Generate Documentation</h2>
       <form onSubmit={handleSubmit}>
         <textarea
           rows="10"
