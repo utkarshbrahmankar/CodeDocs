@@ -1,51 +1,123 @@
-/* eslint-disable no-unused-vars */
-import React, { useState } from "react";
-import axios from "axios";
+import React, { useState } from 'react';
+import axios from 'axios';
 
-const CodeUploader = () => {
-  const [codeText, setCodeText] = useState("");
+function CodeUploader() {
+  const [codeText, setCodeText] = useState('');
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
 
-  // Handle text area change
+  // Handle textarea change
   const handleTextChange = (event) => {
     setCodeText(event.target.value);
+    setSelectedFile(null); // Clear any selected file when text is entered
+  };
+
+  // Handle file selection
+  const handleFileChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      setIsUploading(true);
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setCodeText(e.target.result);
+        setSelectedFile(file);
+        setIsUploading(false);
+      };
+      reader.onerror = (e) => {
+        console.error('Error reading file:', e);
+        setIsUploading(false);
+      };
+      reader.readAsText(file);
+    }
   };
 
   // Handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
-    console.log("handleSubmit");
+    console.log('handleSubmit');
 
     try {
+      const payload = { code: codeText };
+      const headers = { 'Content-Type': 'application/json' };
+
+      // If a file was uploaded, you might want to handle it differently
+      // For this example, we're sending the code as text
       const response = await axios.post(
-        "http://localhost:3001/api/generate-docs",
-        { code: codeText }, // Send codeText as the request body
+        'http://localhost:3001/api/generate-docs',
+        payload,
         {
-          headers: { "Content-Type": "application/json" }, // JSON request header
-          withCredentials: true, // Include credentials
+          headers,
+          withCredentials: true,
         }
       );
-      console.log("Documentation generated:", response.data.message);
+      console.log('Documentation generated:', response.data.message);
+      alert('Documentation generated successfully!');
     } catch (error) {
-      console.error("Error generating documentation:", error);
+      console.error('Error generating documentation:', error);
+      alert('Failed to generate documentation. Please try again.');
     }
   };
 
   return (
-    <div>
-      <h2 className="text-2xl text-red-500 font-bold mb-4">Paste Code to Generate Documentation</h2>
-      <form onSubmit={handleSubmit}>
-        <textarea
-          rows="10"
-          cols="50"
-          value={codeText}
-          onChange={handleTextChange}
-          placeholder="Paste your code here..."
-        />
-        <br />
-        <button type="submit">Generate Docs</button>
-      </form>
+    <div className="bg-black">
+      <section className="text-gray-600 body-font">
+        <div className="container mx-auto flex flex-col px-5 py-24 justify-center items-center">
+          <div className="w-full md:w-2/3 flex flex-col mb-16 items-center text-center">
+            <h1 className="title-font sm:text-4xl text-3xl mb-4 font-medium text-green-500">
+              Paste Code to Generate Documentation
+            </h1>
+            <p className="mb-8 leading-relaxed text-grey-300">
+              Paste your code or upload a file to generate documentation.
+            </p>
+            <div className="flex flex-col w-full justify-center items-center">
+              {/* Textarea */}
+              <div className="relative mb-4 w-full">
+                <label htmlFor="code-textarea" className="block text-left text-sm text-gray-500 mb-2">
+                  Your Code
+                </label>
+                <textarea
+                  id="code-textarea"
+                  rows="15"
+                  className="w-full h-60 bg-gray-800 bg-opacity-50 rounded focus:ring-2 focus:ring-green-200 focus:bg-transparent border border-gray-300 focus:border-green-500 text-base outline-none text-gray-200 py-2 px-3 resize-none transition-colors duration-200 ease-in-out"
+                  value={codeText}
+                  onChange={handleTextChange}
+                  placeholder="Paste your code here or upload a file..."
+                ></textarea>
+              </div>
+
+              {/* File Upload */}
+              <div className="mb-4 w-full">
+                <label htmlFor="file-upload" className="block text-left text-sm text-gray-600 mb-2">
+                  Or Upload a File
+                </label>
+                <input
+                  type="file"
+                  id="file-upload"
+                  accept=".js,.jsx,.ts,.tsx,.py,.java,.c,.cpp,.txt" // Adjust file types as needed
+                  onChange={handleFileChange}
+                  className="block w-1/3 justify-center text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none focus:border-green-500"
+                />
+                {isUploading && <p className="text-sm text-gray-500 mt-2">Uploading...</p>}
+                {selectedFile && (
+                  <p className="text-sm text-gray-700 mt-2">Selected File: {selectedFile.name}</p>
+                )}
+              </div>
+
+              {/* Submit Button */}
+              <button
+                onClick={handleSubmit}
+                className="inline-flex text-white bg-green-500 border-0 py-2 px-6 focus:outline-none hover:bg-green-600 rounded text-lg"
+              >
+                Generate Document
+              </button>
+
+             
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
-};
+}
 
 export default CodeUploader;

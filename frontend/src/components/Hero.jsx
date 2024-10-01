@@ -2,14 +2,19 @@ import React from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import Home from "./Home";
-
+// import Colab from "./Colab";
+import Tutorial from "./Tutorial";
+import Features  from "./Features";
 
 function Hero() {
   return (
     <div>
       <Navbar />
       <Home/>
+      <Features/>
+      <Tutorial/>
       <Footer />
+      
     </div>
   );
 }
