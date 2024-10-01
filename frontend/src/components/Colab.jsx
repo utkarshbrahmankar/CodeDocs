@@ -60,7 +60,7 @@ const Colab = () => {
           <Center mb={4}>
             <div className="logo">
               <Image src="xcode.png" boxSize="100px" alt="" />
-              <Heading>X-Code Editor</Heading>
+              <Heading>Code Editor</Heading>
             </div>
           </Center>
           <CodeEditor roomid={roomid} username={username} />
