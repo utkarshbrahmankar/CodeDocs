@@ -1,10 +1,96 @@
-import React, { useState } from 'react';
-import axios from 'axios';
+// /* eslint-disable no-unused-vars */
+// //CodeUploader.jsx
+// import React, { useState } from "react";
+// import axios from "axios";
+// import DocDisplay from "./DocDisplay";
+// import { useNavigate } from "react-router-dom";
+// import MarkdownDisplay from "./MarkdownDisplay";
+// const CodeUploader = () => {
+//   const [codeText, setCodeText] = useState("");
+//   const [filePath, setFilePath] = useState('');
+//   // Handle text area change
+//   const handleTextChange = (event) => {
+//     setCodeText(event.target.value);
+//   };
 
-function CodeUploader() {
-  const [codeText, setCodeText] = useState('');
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [isUploading, setIsUploading] = useState(false);
+//   // Handle form submission
+//   // const handleSubmit = async (event) => {
+//   //   event.preventDefault();
+//   //   console.log("handleSubmit");
+
+//   //   try {
+//   //     const response = await axios.post(
+//   //       "http://localhost:3001/api/generate-docs",
+//   //       { code: codeText }, // Send codeText as the request body
+//   //       {
+//   //         headers: { "Content-Type": "application/json" }, // JSON request header
+//   //         withCredentials: true, // Include credentials
+//   //       }
+//   //     );
+//   //     console.log("Documentation generated:", response.data.message);
+//   //     callDoc(response.data.filePath);
+//   //   } catch (error) {
+//   //     console.error("Error generating documentation:", error);
+//   //   }
+//   // };
+//   const navigate = useNavigate();
+//   const handleSubmit = async (event) => {
+//     event.preventDefault();
+//     console.log("handleSubmit");
+
+//     // Initialize navigate hook
+
+//     try {
+//       const response = await axios.post(
+//         "http://localhost:3001/api/generate-docs",
+//         { code: codeText }, // Send codeText as the request body
+//         {
+//           headers: { "Content-Type": "application/json" }, // JSON request header
+//           withCredentials: true, // Include credentials
+//         }
+//       );
+
+//       console.log("Documentation generated:", response.data.message);
+//       setFilePath(response.data.filePath);
+//     } catch (error) {
+//       console.error("Error generating documentation:", error);
+//     }
+//   };
+
+//   return (
+//     <div>
+//       <h2 className="text-2xl text-red-500 font-bold mb-4">
+//         Paste Code to Generate Documentation
+//       </h2>
+//       <form onSubmit={handleSubmit}>
+//         <textarea
+//           rows="10"
+//           cols="50"
+//           value={codeText}
+//           onChange={handleTextChange}
+//           placeholder="Paste your code here..."
+//         />
+//         <br />
+//         <button type="submit">Generate Docs</button>
+//       </form>
+//       {filePath ? (
+//         <MarkdownDisplay filePath={filePath} />
+//       ) : (
+//         <p>Click the button to generate documentation.</p>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default CodeUploader;
+/* eslint-disable no-unused-vars */
+import React, { useState } from "react";
+import axios from "axios";
+import MarkdownDisplay from "./MarkdownDisplay";
+
+const CodeUploader = () => {
+  const [codeText, setCodeText] = useState("");
+  const [filePath, setFilePath] = useState("");
 
   // Handle textarea change
   const handleTextChange = (event) => {
@@ -50,8 +136,11 @@ function CodeUploader() {
           withCredentials: true,
         }
       );
-      console.log('Documentation generated:', response.data.message);
-      alert('Documentation generated successfully!');
+
+      console.log("Documentation generated:", response.data.message);
+      const fullPath = response.data.filePath; // e.g., C:\Users\padol\OneDrive\Desktop\Pulzion Git Repo\frontend\generated_docs\documentation_1727729470631.md
+      const fileName = fullPath.split("\\").pop(); // Use '\\' for Windows paths
+      setFilePath(`http://localhost:3001/generated_docs/${fileName}`);
     } catch (error) {
       console.error('Error generating documentation:', error);
       alert('Failed to generate documentation. Please try again.');
@@ -59,63 +148,26 @@ function CodeUploader() {
   };
 
   return (
-    <div className="bg-black">
-      <section className="text-gray-600 body-font">
-        <div className="container mx-auto flex flex-col px-5 py-24 justify-center items-center">
-          <div className="w-full md:w-2/3 flex flex-col mb-16 items-center text-center">
-            <h1 className="title-font sm:text-4xl text-3xl mb-4 font-medium text-green-500">
-              Paste Code to Generate Documentation
-            </h1>
-            <p className="mb-8 leading-relaxed text-grey-300">
-              Paste your code or upload a file to generate documentation.
-            </p>
-            <div className="flex flex-col w-full justify-center items-center">
-              {/* Textarea */}
-              <div className="relative mb-4 w-full">
-                <label htmlFor="code-textarea" className="block text-left text-sm text-gray-500 mb-2">
-                  Your Code
-                </label>
-                <textarea
-                  id="code-textarea"
-                  rows="15"
-                  className="w-full h-60 bg-gray-800 bg-opacity-50 rounded focus:ring-2 focus:ring-green-200 focus:bg-transparent border border-gray-300 focus:border-green-500 text-base outline-none text-gray-200 py-2 px-3 resize-none transition-colors duration-200 ease-in-out"
-                  value={codeText}
-                  onChange={handleTextChange}
-                  placeholder="Paste your code here or upload a file..."
-                ></textarea>
-              </div>
-
-              {/* File Upload */}
-              <div className="mb-4 w-full">
-                <label htmlFor="file-upload" className="block text-left text-sm text-gray-600 mb-2">
-                  Or Upload a File
-                </label>
-                <input
-                  type="file"
-                  id="file-upload"
-                  accept=".js,.jsx,.ts,.tsx,.py,.java,.c,.cpp,.txt" // Adjust file types as needed
-                  onChange={handleFileChange}
-                  className="block w-1/3 justify-center text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none focus:border-green-500"
-                />
-                {isUploading && <p className="text-sm text-gray-500 mt-2">Uploading...</p>}
-                {selectedFile && (
-                  <p className="text-sm text-gray-700 mt-2">Selected File: {selectedFile.name}</p>
-                )}
-              </div>
-
-              {/* Submit Button */}
-              <button
-                onClick={handleSubmit}
-                className="inline-flex text-white bg-green-500 border-0 py-2 px-6 focus:outline-none hover:bg-green-600 rounded text-lg"
-              >
-                Generate Document
-              </button>
-
-             
-            </div>
-          </div>
-        </div>
-      </section>
+    <div>
+      <h2 className="text-2xl text-red-500 font-bold mb-4">
+        Paste Code to Generate Documentation
+      </h2>
+      <form onSubmit={handleSubmit}>
+        <textarea
+          rows="10"
+          cols="50"
+          value={codeText}
+          onChange={handleTextChange}
+          placeholder="Paste your code here..."
+        />
+        <br />
+        <button type="submit">Generate Docs</button>
+      </form>
+      {filePath ? (
+        <MarkdownDisplay filePath={filePath} />
+      ) : (
+        <p>Click the button to generate documentation.</p>
+      )}
     </div>
   );
 }
