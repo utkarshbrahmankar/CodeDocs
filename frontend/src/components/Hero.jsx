@@ -6,7 +6,9 @@ import Home from "./Home";
 // import Colab from "./Colab";
 import Tutorial from "./Tutorial";
 import Features  from "./Features";
-import Meet from "./Meet";
+import CodeLab from "./CodeLab";
+
+
 
 function Hero() {
   return (
@@ -16,7 +18,8 @@ function Hero() {
       <Features/>
       <Tutorial/>
       <Footer />
-      <Meet/>
+
+    
       
     </div>
   );

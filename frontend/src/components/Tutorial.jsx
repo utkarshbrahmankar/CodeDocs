@@ -1,12 +1,18 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 function Tutorial() {
+  const navigate = useNavigate();
+
+  const handleTutClick = () => {
+    navigate("/codelab");
+  };
   return (
     <div className="bg-black">
-      <section class="text-gray-600 body-font lg:px-36">
+      <section class="text-gray-600 body-font lg:px-36 px-10 ">
         <div class="container px-5 py-24 mx-auto flex flex-wrap">
           <h2 class="sm:text-3xl text-2xl text-green-700 font-medium title-font mb-2 md:w-2/5">
-            Want to Share your Knowledge with Others ?{" "}
+      Share your Knowledge with Others by writing a tutorial.{" "}
           </h2>
           <div class="md:w-3/5 md:pl-6">
             <p class="leading-relaxed text-base">
@@ -14,7 +20,7 @@ function Tutorial() {
               write and understand how a particular code works step by step.
             </p>
             <div class="flex md:mt-4 mt-6">
-              <button class="inline-flex text-white bg-green-500 border-0 py-2 px-4 focus:outline-none hover:bg-green-600 rounded">
+              <button onClick={handleTutClick}class="inline-flex text-white bg-green-500 border-0 py-2 px-4 focus:outline-none hover:bg-green-600 rounded">
                 Write Tutorial
               </button>
               <a class="text-green-500 inline-flex items-center ml-4">
