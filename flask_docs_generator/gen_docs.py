@@ -5,7 +5,7 @@ from DOCUMENTATION_WRITER import DOCUMENTATION_WRITER
 import google.generativeai as genai  
 
 def process_documentation(module_info):
-    genai.configure(api_key="YOUR_API_KEY")
+    genai.configure(api_key="")
     model = genai.GenerativeModel("gemini-1.5-flash")
     # Use the raw source code directly from the module_info
     raw_source_code = module_info["raw_source_code"]
