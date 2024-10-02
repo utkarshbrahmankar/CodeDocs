@@ -3,13 +3,13 @@ import { initializeApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCFnJOJpdz3vx-dspuQKV8UDE0Kr7K0vxg",
-  authDomain: "online-code-editor-69343.firebaseapp.com",
-  projectId: "online-code-editor-69343",
-  storageBucket: "online-code-editor-69343.appspot.com",
-  messagingSenderId: "157337669139",
-  appId: "1:157337669139:web:f2bf07319fd82295e7f9e6",
-  measurementId: "G-FR8R5RZCJJ"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 const app = initializeApp(firebaseConfig);
