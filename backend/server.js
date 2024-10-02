@@ -1,16 +1,13 @@
 
-import express from 'express';
-import axios from 'axios';
-import cors from 'cors';
-import dotenv from 'dotenv';
+const express = require('express');
+const axios = require('axios');
+const cors = require('cors');
+const dotenv = require('dotenv');
 
 
 dotenv.config({
   path: './env',
 });
-
-
-
 const app = express();
 const PORT = 3001;
 
@@ -21,10 +18,7 @@ app.use(
   })
 );
 
-
 app.use(express.json()); 
-
-
 
 // Route for generating docs
 app.post('/api/generate-docs', async (req, res) => {
