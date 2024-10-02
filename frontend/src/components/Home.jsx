@@ -21,12 +21,7 @@ function Home() {
               AI-Powered Code Demo Documentation System
             </h1>
             <p class="mb-8 leading-relaxed">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam
-              mollitia voluptate corporis sapiente iure nobis quod! Explicabo
-              eius ipsum adipisci id illo enim perspiciatis ducimus inventore
-              vel minima, molestiae quia dolore quae rem officiis quibusdam,
-              dignissimos maxime cumque expedita laboriosam?Lorem ipsum dolor
-              sit amet consectetur adipisicing elit. Autem, aliquid.
+            Introducing an AI-powered solution that transforms the way you document code! No more tedious manual documentation—our tool automatically generates clear, concise explanations and step-by-step tutorials from your code snippets. By integrating smart content generation, we let you focus on coding while the system handles formatting and instructions. Plus, all documentation is securely stored for future use, making it easy to share your knowledge with others. It's the ultimate tool for developers who want to code more and document less!
             </p>
             <div class="flex justify-center">
               <button
