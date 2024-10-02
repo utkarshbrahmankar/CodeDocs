@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 // /* eslint-disable no-unused-vars */
 // import React, { useState } from "react";
 // import {
@@ -182,7 +183,7 @@ function Colab() {
               Join Room
             </button>
             <span className="text-xs text-gray-500 mt-3">
-              Don't have an ID?{" "}
+              {`Don't have an ID?{" "}`}
               <h5
                 onClick={() => {
                   setroomid(uuidv4());

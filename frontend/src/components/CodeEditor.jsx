@@ -37,10 +37,38 @@ const CodeEditor = ({ username, roomid }) => {
         });
     }, [roomid]);
 
-    const handleCodeChange = (value) => {
-        setCode(value);
-        set(ref(database, 'code-editor/' + roomid), value);
-    };
+  const handleCodeChange = (value) => {
+    setCode(value);
+    set(ref(database, "code-editor/" + roomid), value);
+  };
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    console.log("handleSubmit");
+
+    try {
+      const payload = { code: code };
+      const headers = { "Content-Type": "application/json" };
+
+      // If a file was uploaded, you might want to handle it differently
+      // For this example, we're sending the code as text
+      const response = await axios.post(
+        "http://localhost:3001/api/generate-docs",
+        payload,
+        {
+          headers,
+          withCredentials: true,
+        }
+      );
+      console.log("Documentation generated:", response.data.message);
+      const fullPath = response.data.filePath; // e.g., C:\Users\padol\OneDrive\Desktop\Pulzion Git Repo\frontend\generated_docs\documentation_1727729470631.md
+      const fileName = fullPath.split("\\").pop(); // Use '\\' for Windows paths
+      setFilePath(`http://localhost:3001/generated_docs/${fileName}`);
+      // alert("Documentation generated successfully!");
+    } catch (error) {
+      console.error("Error generating documentation:", error);
+    //   alert("Failed to generate documentation. Please try again.");
+    }
+  };
 
     const runCode = async () => {
         try {
@@ -63,69 +91,38 @@ const CodeEditor = ({ username, roomid }) => {
         setLoading(false);
     };
 
-    // New function to handle documentation generation
-    const generateDocumentation = async () => {
-        try {
-            setDocLoading(true);
-            // Mocking the API or logic to generate documentation, replace with actual logic
-            const documentation = `Documentation for the ${language} code:\n\n${code}`;
-            setOutput(documentation); // Display the documentation in the output area
-        } catch (error) {
-            setToastMessage({
-                type: 'error',
-                title: 'Error generating documentation',
-                description: error.message,
-            });
-        }
-        setDocLoading(false);
-    };
-
-     // Handle form submission
-     const handleSubmit = async (event) => {
-        event.preventDefault();
-        console.log("handleSubmit");
-    
-        try {
-          const payload = { code: code };
-          const headers = { "Content-Type": "application/json" };
-    
-          // If a file was uploaded, you might want to handle it differently
-          // For this example, we're sending the code as text
-          const response = await axios.post(
-            "http://localhost:3001/api/generate-docs",
-            payload,
-            {
-              headers,
-              withCredentials: true,
-            }
-          );
-          console.log("Documentation generated:", response.data.message);
-          const fullPath = response.data.filePath; // e.g., C:\Users\padol\OneDrive\Desktop\Pulzion Git Repo\frontend\generated_docs\documentation_1727729470631.md
-          const fileName = fullPath.split("\\").pop(); // Use '\\' for Windows paths
-          setFilePath(`http://localhost:3001/generated_docs/${fileName}`);
-          // alert("Documentation generated successfully!");
-        } catch (error) {
-          console.error("Error generating documentation:", error);
-        //   alert("Failed to generate documentation. Please try again.");
-        }
-      };
-    
+    // // New function to handle documentation generation
+    // const generateDocumentation = async () => {
+    //     try {
+    //         setDocLoading(true);
+    //         // Mocking the API or logic to generate documentation, replace with actual logic
+    //         const documentation = `Documentation for the ${language} code:\n\n${code}`;
+    //         setOutput(documentation); // Display the documentation in the output area
+    //     } catch (error) {
+    //         setToastMessage({
+    //             type: 'error',
+    //             title: 'Error generating documentation',
+    //             description: error.message,
+    //         });
+    //     }
+    //     setDocLoading(false);
+    // };
     
 
-    const getLanguageExtension = (language) => {
-        switch (language) {
-            case 'javascript':
-                return javascript();
-            case 'cpp':
-                return cpp();
-            case 'java':
-                return java();
-            case 'python':
-                return python(); 
-            default:
-                return javascript();
-        }
-    };
+  const getLanguageExtension = (language) => {
+    switch (language) {
+      case "javascript":
+        return javascript();
+      case "cpp":
+        return cpp();
+      case "java":
+        return java();
+      case "python":
+        return python();
+      default:
+        return javascript();
+    }
+  };
 
     return (
         <>

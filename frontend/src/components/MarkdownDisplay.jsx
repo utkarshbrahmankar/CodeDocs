@@ -10,7 +10,7 @@ import { CopyToClipboard } from 'react-copy-to-clipboard';
 const MarkdownDisplay = ({ filePath }) => {
   const [markdown, setMarkdown] = useState('');
   useEffect(() => {
-    // Fetch the Markdown file content
+    console.log("Fetch the Markdown file content")
     fetch(filePath)
       .then((response) => response.text())
       .then((text) => setMarkdown(text));
@@ -19,7 +19,7 @@ const MarkdownDisplay = ({ filePath }) => {
   // Function to display the "Copy to Clipboard" button and logic
   const renderCodeBlock = ({ node, inline, className, children, ...props }) => {
     const match = /language-(\w+)/.exec(className || '');
-    const codeContent = String(children).replace(/\n$/, ''); // Get code content
+    const codeContent = String(children).replace(/\n/, ''); // Get code content
 
     return !inline && match ? (
       <div style={{ position: 'relative' }}>
