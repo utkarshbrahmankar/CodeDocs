@@ -1,95 +1,90 @@
-## Code Uploader Documentation
+## Simple C++ Hello World Example
 
-This document provides a detailed explanation of the `CodeUploader` component, a React component designed to facilitate the generation of documentation from user-pasted code using a FastAPI backend. 
+This document provides a basic walkthrough of a simple C++ program that prints "Hello, Alex!" to the console. This example serves as a fundamental introduction to C++ programming and demonstrates the basic structure of a C++ program.
 
-### Overview
+### Code Overview
 
-The `CodeUploader` component allows users to paste their code into a text area, submit it for processing, and receive generated documentation in a user-friendly format. The component leverages a FastAPI backend service to handle code processing and documentation generation.
+The code consists of a single file containing a `main` function, which is the entry point for the program. Inside the `main` function, a string variable named `name` is declared and initialized with the value "Alex". The `std::cout` object is used to output the greeting message "Hello, " followed by the value of the `name` variable and a newline character to the console.
 
-### Component Structure
+**Code:**
 
-The `CodeUploader` component consists of the following key parts:
+```c++
+#include <iostream>
 
-* **State:**
-    * `codeText`: Stores the user-pasted code.
-    * `filePath`: Stores the URL of the generated documentation file.
+int main() {
+	std::string name = "Alex";
+	std::cout << "Hello, " << name << "!" << std::endl;
+    
+	return 0;
+}
+```
 
-* **Input Elements:**
-    * **Text Area:** Allows users to paste their code.
-    * **Submit Button:** Triggers the code processing and documentation generation.
+**Explanation:**
 
-* **Output:**
-    * **MarkdownDisplay:** A separate component responsible for rendering the generated documentation.
+1. **`#include <iostream>`:** This line includes the `iostream` header file, which provides input/output functionalities like `std::cout` for printing to the console.
+2. **`int main() { ... }`:** This defines the main function, where the program execution begins.
+3. **`std::string name = "Alex";`:**  This line declares a string variable named `name` and initializes it with the value "Alex".
+4. **`std::cout << "Hello, " << name << "!" << std::endl;`:** This line uses `std::cout` to output the greeting message to the console. 
+   - `<<` is the insertion operator, which inserts the content to the output stream.
+   - `std::endl` inserts a newline character, causing the next output to appear on a new line.
 
-### Component Functionality
+**Output:**
 
-1. **Code Input:** The user pastes their code into the text area.
+```
+Hello, Alex!
+```
 
-2. **Form Submission:** The user clicks the "Generate Docs" button.
+### Key Concepts
 
-3. **Backend Interaction:** The `handleSubmit` function sends a POST request to the FastAPI backend at `http://localhost:3001/api/generate-docs` with the user's pasted code (`codeText`) in the request body.
-
-4. **Documentation Generation:** The FastAPI backend processes the code and generates documentation. 
-
-5. **Output:** Upon successful processing, the backend returns the URL of the generated documentation file in the response. The `filePath` state is updated with this URL, and the `MarkdownDisplay` component is rendered to display the documentation.
+- **Header Files:**  Header files like `iostream` provide necessary functionalities for your program.
+- **`main` Function:**  The entry point of your program.
+- **Variables:**  Used to store data. In this case, `name` stores a string.
+- **`std::cout`:**  Used for outputting data to the console.
+- **`std::endl`:**  Inserts a newline character, causing the output to move to the next line.
 
 ### Example Usage
 
-#### Example 1: Simple Function
+This code is a simple illustration of how to print a message to the console in C++. You can easily modify this code to print other messages or use different variable types.
 
-```javascript
-const exampleFunction = () => {
-  console.log("Hello, world!");
-};
-```
+**Example 1: Printing a personalized greeting:**
 
-Paste this code into the text area and click "Generate Docs". The generated documentation will include information about the `exampleFunction` and its functionality.
+```c++
+#include <iostream>
 
-#### Example 2: Class Definition
-
-```javascript
-class MyClass {
-  constructor(name) {
-    this.name = name;
-  }
-
-  greet() {
-    console.log(`Hello, ${this.name}!`);
-  }
+int main() {
+	std::string name = "Sarah";
+	std::cout << "Hello, " << name << "!" << std::endl;
+	return 0;
 }
 ```
 
-Paste this code into the text area and click "Generate Docs". The generated documentation will include information about the `MyClass` class, its constructor, and the `greet` method.
+**Output:**
 
-### FastAPI Routes
+```
+Hello, Sarah!
+```
 
-**POST /api/generate-docs**
+**Example 2: Using a number variable:**
 
-This route handles the documentation generation process. It receives the user's pasted code as a JSON payload and returns a JSON response containing the URL of the generated documentation file.
+```c++
+#include <iostream>
 
-**Request Body:**
-
-```json
-{
-  "code": "string" // The user's pasted code
+int main() {
+	int age = 25;
+	std::cout << "You are " << age << " years old!" << std::endl;
+	return 0;
 }
 ```
 
-**Response Body:**
+**Output:**
 
-```json
-{
-  "message": "string", // Success or error message
-  "filePath": "string" // URL of the generated documentation file
-}
+```
+You are 25 years old!
 ```
 
-### Notes
+### Additional Information
 
-* Ensure that the FastAPI backend is running at `http://localhost:3001`.
-* The `MarkdownDisplay` component is responsible for rendering the generated documentation in a user-friendly format.
-* This documentation assumes a basic understanding of React, FastAPI, and Markdown.
-* For more advanced use cases, refer to the FastAPI documentation and relevant Python libraries for documentation generation.
-
-This documentation provides a comprehensive understanding of the `CodeUploader` component and its integration with a FastAPI backend for code documentation generation. Users can leverage this component to easily obtain documentation from their code, promoting code clarity and maintainability. 
+- This code demonstrates the basic structure of a C++ program. 
+- C++ is a powerful language with a wide range of functionalities. You can explore more advanced features like data structures, functions, classes, and much more.
+- For further exploration and learning, refer to C++ documentation and tutorials.
 

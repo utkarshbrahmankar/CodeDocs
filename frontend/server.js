@@ -20,13 +20,16 @@ const PORT = 3001;
 // CORS configuration
 app.use(
   cors({
-    origin: 'http://localhost:5173',
+    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
     credentials: true,
   })
 );
 
 // Middleware to parse JSON bodies
 app.use(express.json());  // Support JSON-encoded bodies
+
+// Serve the 'generated_docs' directory as static files
+app.use('/generated_docs', express.static(path.join(__dirname, 'generated_docs')));
 
 // Route for generating docs
 app.post('/api/generate-docs', async (req, res) => {

@@ -10,7 +10,7 @@ import { CopyToClipboard } from 'react-copy-to-clipboard';
 const MarkdownDisplay = ({ filePath }) => {
   const [markdown, setMarkdown] = useState('');
   useEffect(() => {
-    // Fetch the Markdown file content
+    console.log("Fetch the Markdown file content")
     fetch(filePath)
       .then((response) => response.text())
       .then((text) => setMarkdown(text));
