@@ -1,0 +1,185 @@
+// File: CodeLab.jsx
+
+import React, { useState } from "react";
+
+const CodeLab = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedDomains, setSelectedDomains] = useState({
+    AI: false,
+    ML: false,
+    WebDev: false,
+    DataScience: false,
+    CloudComputing: false,
+  });
+
+  const handleSearch = (e) => {
+    setSearchQuery(e.target.value);
+  };
+
+  const handleCheckboxChange = (domain) => {
+    setSelectedDomains({
+      ...selectedDomains,
+      [domain]: !selectedDomains[domain],
+    });
+  };
+
+  const handleSearchButtonClick = () => {
+    // Implement search functionality here
+    console.log("Searching for:", searchQuery);
+    console.log("Selected Domains:", selectedDomains);
+  };
+
+  // Sample tutorials data (you can replace this with dynamic data as needed)
+  const tutorials = [
+    {
+      title: "React Basics",
+      description: "Learn the fundamentals of React.js in this beginner-friendly tutorial.",
+    },
+    {
+      title: "Introduction to Machine Learning",
+      description: "Get started with Machine Learning concepts and algorithms.",
+    },
+    {
+      title: "AI in Web Development",
+      description: "Explore how AI can be integrated into modern web applications.",
+    },
+    {
+      title: "Advanced Cloud Computing",
+      description: "Deep dive into cloud architectures and services.",
+    },
+    {
+      title: "Data Science with Python",
+      description: "Master data analysis and visualization using Python.",
+    },
+    // Add more tutorials as needed
+  ];
+
+  return (
+    <div className="flex h-screen">
+      {/* Sidebar */}
+      <aside className="w-64 bg-black border-2  border-gray-800 text-green-400 p-4 flex flex-col justify-between">
+        <div>
+          {/* Logo and Title */}
+          <div className="flex items-center justify-center h-16 bg-black border-b mb-4 p-2 rounded">
+            
+            <h1 className="text-3xl font-bold">CodeLab</h1>
+          </div>
+
+          {/* Domains */}
+         
+          <ul className="flex-1 overflow-y-auto">
+            {Object.keys(selectedDomains).map((domain) => (
+              <li
+                key={domain}
+                className="mb-2 flex items-center border-b border-green-600 py-2 hover:bg-green-600 rounded"
+              >
+                <input
+                  type="checkbox"
+                  checked={selectedDomains[domain]}
+                  onChange={() => handleCheckboxChange(domain)}
+                  className="mr-3 h-4 w-4 text-green-600 bg-gray-100 border-gray-300 rounded focus:ring-green-500"
+                  id={`checkbox-${domain}`}
+                />
+                <label
+                  htmlFor={`checkbox-${domain}`}
+                  className="cursor-pointer hover:text-gray-300 text-gray-300 text-lg"
+                >
+                  {domain === "WebDev"
+                    ? "Web Development"
+                    : domain === "DataScience"
+                    ? "Data Science"
+                    : domain === "CloudComputing"
+                    ? "Cloud Computing"
+                    : domain}
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+       
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 p-6 flex flex-col bg-black relative">
+        {/* Search Bar with Button */}
+        <div className="mb-4 flex items-center pb-12 px-12">
+          <div className="relative flex-1">
+            <input
+              type="text"
+              placeholder="Search tutorials..."
+              value={searchQuery}
+              onChange={handleSearch}
+              className="w-1/3 h-10 p-2 pl-10 text-gray-900 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5 text-gray-500 absolute top-2 left-2"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M8 11a4 4 0 118 0 4 4 0 01-8 0zm6 8l6-6"
+              />
+            </svg>
+            {/* Search Button */}
+          <button
+            onClick={handleSearchButtonClick}
+            className="ml-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
+          >
+            Search
+          </button>
+          </div>
+          
+        </div>
+
+        {/* Tutorial Grid */}
+        <div className="flex-1 overflow-y-auto">
+          <div className="px-12 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {tutorials.map((tutorial, index) => (
+              <div
+                key={index}
+                className="bg-white bg-opacity-10 backdrop-blur-md  border border-gray-700 p-4 shadow-md rounded-lg transform transition duration-300 hover:scale-105 hover:shadow-lg"
+              >
+                <h3 className="text-xl text-green-500 font-bold mb-2">{tutorial.title}</h3>
+                <p className="text-gray-500">{tutorial.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Add Tutorial Button at Bottom Right Corner */}
+        <button
+          onClick={() => {
+            // Implement add tutorial functionality here
+            console.log("Add tutorial button clicked");
+          }}
+          className="absolute bottom-6 right-6 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
+        >
+          {/* Plus SVG Icon */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-6 w-6 mr-2"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M12 4v16m8-8H4"
+            />
+          </svg>
+          Add Tutorial
+        </button>
+      </main>
+    </div>
+  );
+};
+
+export default CodeLab;
