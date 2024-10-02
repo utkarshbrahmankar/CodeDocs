@@ -1,15 +1,19 @@
-
 const express = require('express');
-const axios = require('axios');
-const cors = require('cors');
-const dotenv = require('dotenv');
-
-
-dotenv.config({
-  path: './env',
-});
+const projectRoutes=require('./gitlab_manage')
+const authRoutes=require('./auth')
+const docsRoutes=require('./getdoc')
 const app = express();
 const PORT = 3001;
+const mongoose = require("mongoose");
+const cookieParser = require('cookie-parser');
+
+require('dotenv').config();
+
+
+mongoose.connect(process.env.MONGODB_CONNECTION_STRING);
+
+
+const cors = require('cors');
 
 app.use(
   cors({
@@ -17,40 +21,15 @@ app.use(
     credentials: true,
   })
 );
+app.use(cookieParser());
 
-app.use(express.json()); 
 
-// Route for generating docs
-app.post('/api/generate-docs', async (req, res) => {
-  console.log("server.js hit");
+app.use(express.json());
 
-  const codeText = req.body.code; // Get the code text from the request body
+app.use('/api/project',projectRoutes);
+app.use('/api/auth',authRoutes);
+app.use('/api/generate-docs',docsRoutes);
 
-  if (!codeText) {
-    return res.status(400).json({ error: "No code provided" });
-  }
-
-  try {
-    // Forward the code text to the Flask API and expect a file stream in response
-    const response = await axios.post('http://localhost:5000/generate-docs', { code: codeText }, {
-      headers: { 'Content-Type': 'application/json' },
-    });
-
-    // Define the directory and filename for saving the file locally
-    if (response.data && response.data.documentation) {
-      // console.log(response.data.documentation)
-      res.json({ documentation: response.data.documentation });
-    } else {
-      res.status(500).json({ error: "Failed to get documentation" });
-    }
-
-  } catch (error) {
-    console.error('Error forwarding request to Flask:', error.message);
-    res.status(500).json({ error: error.message });
-  }
-});
-
-// Start the server
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+    console.log(`Server running on http://localhost:${PORT}`);
 });
