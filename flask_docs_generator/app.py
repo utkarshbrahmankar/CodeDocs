@@ -27,13 +27,13 @@ def generate_docs():
 
         # Call the process_documentation function to generate docs
         print("Calling process_documentation...")
-        documentation_path = process_documentation(module_info)
+        documentation_content = process_documentation(module_info)
 
         # Check if the documentation path exists
-        if documentation_path and os.path.exists(documentation_path):
-            print(f"Documentation generated at {documentation_path}")
+        if documentation_content:
+            # print(f"Documentation generated at {documentation_path}")
             # Send the file as a response to the frontend
-            return send_file(documentation_path, as_attachment=True, download_name=os.path.basename(documentation_path))
+            return  jsonify({"documentation": documentation_content})
         else:
             print("Failed to generate the documentation.")
             return jsonify({"error": "Failed to generate documentation"}), 500

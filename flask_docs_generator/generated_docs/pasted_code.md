@@ -1,161 +1,64 @@
-## ElectricityConsumptionCalculatorRepository Documentation
+## Reading Files in C++
 
-This documentation details the `ElectricityConsumptionCalculatorRepository` class, responsible for reading data from CSV files and populating data models. This class plays a crucial role in the overall application's functionality by providing access to information regarding vehicles, charging stations, entry/exit points, and trip details.
+This document outlines the functionality of the `read_file` function, a C++ function designed to read the contents of a file into a string. 
 
-### Class Overview
+### Function Overview
 
-The `ElectricityConsumptionCalculatorRepository` class provides methods for reading data from CSV files and storing it in various data structures. It uses the following models to represent the data:
+The `read_file` function takes a single argument:
 
-- **`Vehicle`**: Represents a vehicle with its type, capacity for full charge, and mileage.
-- **`TimeToChargeVehicle`**: Represents the time required to charge a particular vehicle at a specific charging station.
-- **`TripDetails`**:  Represents details of a trip, including vehicle type, starting battery percentage, entry point, and exit point.
-- **`ChargingStation`**: Represents a charging station with its name and distance from the starting point.
+* **file_path:** A string representing the path to the file you want to read.
 
-### Class Methods
+The function opens the specified file and reads its entire contents into a string. It then returns this string containing the file's content.
 
-#### 1. `readVehiclesFromCsv(Path filePath)`
+### Code Example
 
-This method reads vehicle data from a CSV file and returns a `Map<String, Vehicle>`. The map uses the vehicle type as the key and the `Vehicle` object as the value.
+```c++
+#include <fstream>
+#include <string>
 
-**Parameters:**
+std::string read_file(const std::string& file_path) {
+    std::ifstream file(file_path);
+    std::string s;
+    s.resize(std::filesystem::file_size(file_path));
+    file.read(s.data(), s.size());
+    return s;
+}
 
-- `filePath`: The path to the CSV file containing vehicle information.
-
-**Returns:**
-
-- `Map<String, Vehicle>`: A map containing vehicle data, where the key is the vehicle type and the value is a `Vehicle` object.
-
-**Example:**
-
-```java
-Path filePath = Path.of("path/to/vehicles.csv"); // Replace with your actual file path
-ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
-Map<String, Vehicle> vehicles = repository.readVehiclesFromCsv(filePath);
+int main() {
+    std::string file_content = read_file("path/to/your/file.txt");
+    std::cout << "File Content:\n" << file_content << std::endl;
+    return 0;
+}
 ```
 
-**CSV File Format (vehicles.csv):**
+### Detailed Explanation
 
-```
-vehicle_type,units_for_full_charge,mileage
-Car,50,100
-Truck,100,50
-```
+1. **Includes:**
+   * `fstream`: This header file provides input/output operations for files.
+   * `string`: This header file provides string manipulation functionality.
 
-#### 2. `readEntryExitPointsFromCsv(Path filePath)`
+2. **Function Definition:**
+   * `std::string read_file(const std::string& file_path)`: This line defines the `read_file` function. It takes a constant reference to a string (`file_path`) as an argument and returns a `std::string`.
 
-This method reads entry and exit point data from a CSV file and returns a `Map<String, Integer>`. The map uses the point name as the key and the distance from the starting point as the value.
+3. **File Opening:**
+   * `std::ifstream file(file_path);`: This line opens the file specified by `file_path` for reading. An `std::ifstream` object is used for this purpose.
 
-**Parameters:**
+4. **String Initialization:**
+   * `std::string s;`: This line declares a string variable `s` to store the file content.
+   * `s.resize(std::filesystem::file_size(file_path));`: This line uses `std::filesystem::file_size` to determine the size of the file and then resizes the string `s` to match that size. This pre-allocates memory for the file content, improving efficiency.
 
-- `filePath`: The path to the CSV file containing entry/exit point information.
+5. **File Reading:**
+   * `file.read(s.data(), s.size());`: This line reads the contents of the file into the string `s`. It reads the data directly into the memory allocated for the string, ensuring efficiency.
 
-**Returns:**
+6. **Return Value:**
+   * `return s;`: The function returns the string `s`, which now contains the entire contents of the file.
 
-- `Map<String, Integer>`: A map containing entry/exit point data, where the key is the point name and the value is the distance from the starting point.
+### Usage Considerations
 
-**Example:**
-
-```java
-Path filePath = Path.of("path/to/entry_exit_points.csv"); // Replace with your actual file path
-ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
-Map<String, Integer> entryExitPoints = repository.readEntryExitPointsFromCsv(filePath);
-```
-
-**CSV File Format (entry_exit_points.csv):**
-
-```
-point_name,distance_from_start
-EntryPointA,0
-ExitPointB,100
-```
-
-#### 3. `readTimeToChargeInfoFromCsv(Path filePath)`
-
-This method reads time to charge data from a CSV file and returns a `Map<String, TimeToChargeVehicle>`. The map uses the vehicle type as the key and a `TimeToChargeVehicle` object as the value. The `TimeToChargeVehicle` object contains a map associating charging stations with the time required to charge a specific vehicle at that station.
-
-**Parameters:**
-
-- `filePath`: The path to the CSV file containing time to charge information.
-
-**Returns:**
-
-- `Map<String, TimeToChargeVehicle>`: A map containing time to charge data, where the key is the vehicle type and the value is a `TimeToChargeVehicle` object.
-
-**Example:**
-
-```java
-Path filePath = Path.of("path/to/time_to_charge_info.csv"); // Replace with your actual file path
-ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
-Map<String, TimeToChargeVehicle> timeToChargeInfo = repository.readTimeToChargeInfoFromCsv(filePath);
-```
-
-**CSV File Format (time_to_charge_info.csv):**
-
-```
-vehicle_type,charging_station,time_to_charge
-Car,ChargingStation1,30
-Truck,ChargingStation1,60
-Car,ChargingStation2,45
-Truck,ChargingStation2,90
-```
-
-#### 4. `readTripDetailsFromCsv(Path filePath)`
-
-This method reads trip details from a CSV file and returns a `List<TripDetails>`. Each `TripDetails` object contains information about a single trip.
-
-**Parameters:**
-
-- `filePath`: The path to the CSV file containing trip details.
-
-**Returns:**
-
-- `List<TripDetails>`: A list containing trip details.
-
-**Example:**
-
-```java
-Path filePath = Path.of("path/to/trip_details.csv"); // Replace with your actual file path
-ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
-List<TripDetails> tripDetails = repository.readTripDetailsFromCsv(filePath);
-```
-
-**CSV File Format (trip_details.csv):**
-
-```
-id,vehicle_type,remaining_battery_percentage,entry_point,exit_point
-1,Car,80,EntryPointA,ExitPointB
-2,Truck,50,EntryPointA,ExitPointC
-```
-
-#### 5. `readChargingStationInfoCsv(Path filePath)`
-
-This method reads charging station information from a CSV file and returns a `List<ChargingStation>`. Each `ChargingStation` object represents a charging station with its name and distance from the starting point.
-
-**Parameters:**
-
-- `filePath`: The path to the CSV file containing charging station information.
-
-**Returns:**
-
-- `List<ChargingStation>`: A list containing charging station information.
-
-**Example:**
-
-```java
-Path filePath = Path.of("path/to/charging_station_info.csv"); // Replace with your actual file path
-ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
-List<ChargingStation> chargingStations = repository.readChargingStationInfoCsv(filePath);
-```
-
-**CSV File Format (charging_station_info.csv):**
-
-```
-charging_station_name,distance_from_start
-ChargingStation1,20
-ChargingStation2,50
-```
+* **Error Handling:** The code provided does not include error handling. It is important to add error checks (e.g., using `file.good()` or `file.fail()`) to handle cases where the file might not be found or cannot be read.
+* **File Size:** The code assumes that the file size is manageable. For very large files, consider using a different approach, such as reading the file in chunks or using a memory-mapped file approach.
 
 ### Conclusion
 
-The `ElectricityConsumptionCalculatorRepository` class provides a crucial link between CSV data and the application's data models. By reading data from various CSV files, this class provides the necessary information to perform calculations and analyze trip data. The documentation provides a clear understanding of the class's methods, their parameters, return types, and examples, enabling developers to easily integrate and utilize the class within their applications.
+The `read_file` function provides a straightforward and efficient way to read the entire contents of a file into a string in C++. By understanding its implementation and incorporating appropriate error handling and optimizations, you can utilize this function effectively for various file-related tasks in your C++ projects. 
 
