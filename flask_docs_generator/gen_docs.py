@@ -3,9 +3,13 @@ import os
 from collect_schema import collect_schema
 from DOCUMENTATION_WRITER import DOCUMENTATION_WRITER
 import google.generativeai as genai  
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def process_documentation(module_info):
-    genai.configure(api_key="AIzaSyChshjaKd6Kp9JTC1OId5_ox2uEiJjbLbE")
+    api_key = os.getenv('API_KEY')
+    genai.configure(api_key=api_key)
     model = genai.GenerativeModel("gemini-1.5-flash")
     # Use the raw source code directly from the module_info
     raw_source_code = module_info["raw_source_code"]
