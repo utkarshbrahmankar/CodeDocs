@@ -20,7 +20,7 @@ function Navbar() {
             </svg>
             <span className="ml-3 text-3xl text-green-600">CodeDocs</span>
           </a>
-          <button className="inline-flex items-center bg-green-600 py-2 px-3 focus:outline-none hover:bg-white rounded text-white border-black border-2">
+          <button className="inline-flex items-center bg-green-600 py-2 px-3 focus:outline-none hover:bg-gray-700 rounded text-white border-black border-2">
             Login
           </button>
         </div>

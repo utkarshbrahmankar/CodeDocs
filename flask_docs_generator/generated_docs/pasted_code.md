@@ -1,60 +1,161 @@
-##  "Hello, Alex!" -  C++ Simple Greeting Program
+## ElectricityConsumptionCalculatorRepository Documentation
 
-This simple C++ program demonstrates the basic structure of a C++ program and introduces the concept of input and output using the `iostream` library.
+This documentation details the `ElectricityConsumptionCalculatorRepository` class, responsible for reading data from CSV files and populating data models. This class plays a crucial role in the overall application's functionality by providing access to information regarding vehicles, charging stations, entry/exit points, and trip details.
 
-### Core Components
+### Class Overview
 
-**`iostream`:** This standard library provides input/output capabilities in C++. 
-  * `std::cout` is used for standard output, usually displaying text to the console.
-  * `std::cin` is used for standard input, accepting data from the user.
-  * `std::endl` inserts a newline character, moving the output to the next line.
+The `ElectricityConsumptionCalculatorRepository` class provides methods for reading data from CSV files and storing it in various data structures. It uses the following models to represent the data:
 
-**`main()` function:** The entry point for every C++ program. Execution begins here.
+- **`Vehicle`**: Represents a vehicle with its type, capacity for full charge, and mileage.
+- **`TimeToChargeVehicle`**: Represents the time required to charge a particular vehicle at a specific charging station.
+- **`TripDetails`**:  Represents details of a trip, including vehicle type, starting battery percentage, entry point, and exit point.
+- **`ChargingStation`**: Represents a charging station with its name and distance from the starting point.
 
-**`std::string`:** A string variable to store text data.
+### Class Methods
 
+#### 1. `readVehiclesFromCsv(Path filePath)`
 
-### Code Breakdown:
+This method reads vehicle data from a CSV file and returns a `Map<String, Vehicle>`. The map uses the vehicle type as the key and the `Vehicle` object as the value.
 
-```c++
-#include <iostream> 
+**Parameters:**
 
-// Include the iostream library for input/output
+- `filePath`: The path to the CSV file containing vehicle information.
 
-int main() { 
-    // The main function, program execution starts here
-    std::string name = "Alex"; 
-    // Declares a string variable named "name" and initializes it with the value "Alex"
-    std::cout << "Hello, " << name << "!" << std::endl; 
-    // Uses `std::cout` to print the greeting message. 
-    //  - "Hello, "
-    //  - the value of the `name` variable
-    //  - "!"
-    //  - `std::endl` creates a newline
-    return 0; 
-    // Indicates successful program termination. 
-}
+**Returns:**
+
+- `Map<String, Vehicle>`: A map containing vehicle data, where the key is the vehicle type and the value is a `Vehicle` object.
+
+**Example:**
+
+```java
+Path filePath = Path.of("path/to/vehicles.csv"); // Replace with your actual file path
+ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
+Map<String, Vehicle> vehicles = repository.readVehiclesFromCsv(filePath);
 ```
 
-### Example Usage:
-
-This program is simple, so there's no user input.  It will always print:
+**CSV File Format (vehicles.csv):**
 
 ```
-Hello, Alex!
+vehicle_type,units_for_full_charge,mileage
+Car,50,100
+Truck,100,50
 ```
 
-### Key Points:
+#### 2. `readEntryExitPointsFromCsv(Path filePath)`
 
-* C++ programs typically begin with the `#include <iostream>` line.
-* The `main()` function is where execution starts.
-* `std::cout << "Hello, " << name << "!" << std::endl;` demonstrates string concatenation with output.
-* `std::endl` is used to insert a newline after the output.
-* The `return 0;` statement signals successful program termination.
+This method reads entry and exit point data from a CSV file and returns a `Map<String, Integer>`. The map uses the point name as the key and the distance from the starting point as the value.
 
-### Potential Enhancements:
+**Parameters:**
 
-* Modify the program to take user input for the name using `std::cin`.
-* Add more complex greetings based on different names or conditions.
-* Explore more advanced string manipulation techniques. 
+- `filePath`: The path to the CSV file containing entry/exit point information.
+
+**Returns:**
+
+- `Map<String, Integer>`: A map containing entry/exit point data, where the key is the point name and the value is the distance from the starting point.
+
+**Example:**
+
+```java
+Path filePath = Path.of("path/to/entry_exit_points.csv"); // Replace with your actual file path
+ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
+Map<String, Integer> entryExitPoints = repository.readEntryExitPointsFromCsv(filePath);
+```
+
+**CSV File Format (entry_exit_points.csv):**
+
+```
+point_name,distance_from_start
+EntryPointA,0
+ExitPointB,100
+```
+
+#### 3. `readTimeToChargeInfoFromCsv(Path filePath)`
+
+This method reads time to charge data from a CSV file and returns a `Map<String, TimeToChargeVehicle>`. The map uses the vehicle type as the key and a `TimeToChargeVehicle` object as the value. The `TimeToChargeVehicle` object contains a map associating charging stations with the time required to charge a specific vehicle at that station.
+
+**Parameters:**
+
+- `filePath`: The path to the CSV file containing time to charge information.
+
+**Returns:**
+
+- `Map<String, TimeToChargeVehicle>`: A map containing time to charge data, where the key is the vehicle type and the value is a `TimeToChargeVehicle` object.
+
+**Example:**
+
+```java
+Path filePath = Path.of("path/to/time_to_charge_info.csv"); // Replace with your actual file path
+ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
+Map<String, TimeToChargeVehicle> timeToChargeInfo = repository.readTimeToChargeInfoFromCsv(filePath);
+```
+
+**CSV File Format (time_to_charge_info.csv):**
+
+```
+vehicle_type,charging_station,time_to_charge
+Car,ChargingStation1,30
+Truck,ChargingStation1,60
+Car,ChargingStation2,45
+Truck,ChargingStation2,90
+```
+
+#### 4. `readTripDetailsFromCsv(Path filePath)`
+
+This method reads trip details from a CSV file and returns a `List<TripDetails>`. Each `TripDetails` object contains information about a single trip.
+
+**Parameters:**
+
+- `filePath`: The path to the CSV file containing trip details.
+
+**Returns:**
+
+- `List<TripDetails>`: A list containing trip details.
+
+**Example:**
+
+```java
+Path filePath = Path.of("path/to/trip_details.csv"); // Replace with your actual file path
+ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
+List<TripDetails> tripDetails = repository.readTripDetailsFromCsv(filePath);
+```
+
+**CSV File Format (trip_details.csv):**
+
+```
+id,vehicle_type,remaining_battery_percentage,entry_point,exit_point
+1,Car,80,EntryPointA,ExitPointB
+2,Truck,50,EntryPointA,ExitPointC
+```
+
+#### 5. `readChargingStationInfoCsv(Path filePath)`
+
+This method reads charging station information from a CSV file and returns a `List<ChargingStation>`. Each `ChargingStation` object represents a charging station with its name and distance from the starting point.
+
+**Parameters:**
+
+- `filePath`: The path to the CSV file containing charging station information.
+
+**Returns:**
+
+- `List<ChargingStation>`: A list containing charging station information.
+
+**Example:**
+
+```java
+Path filePath = Path.of("path/to/charging_station_info.csv"); // Replace with your actual file path
+ElectricityConsumptionCalculatorRepository repository = new ElectricityConsumptionCalculatorRepository();
+List<ChargingStation> chargingStations = repository.readChargingStationInfoCsv(filePath);
+```
+
+**CSV File Format (charging_station_info.csv):**
+
+```
+charging_station_name,distance_from_start
+ChargingStation1,20
+ChargingStation2,50
+```
+
+### Conclusion
+
+The `ElectricityConsumptionCalculatorRepository` class provides a crucial link between CSV data and the application's data models. By reading data from various CSV files, this class provides the necessary information to perform calculations and analyze trip data. The documentation provides a clear understanding of the class's methods, their parameters, return types, and examples, enabling developers to easily integrate and utilize the class within their applications.
 
