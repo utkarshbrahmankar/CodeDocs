@@ -7,14 +7,11 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { materialDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
-const MarkdownDisplay = ({ filePath }) => {
+const MarkdownDisplay = ({ mdcontent }) => {
   const [markdown, setMarkdown] = useState('');
   useEffect(() => {
-    console.log("Fetch the Markdown file content")
-    fetch(filePath)
-      .then((response) => response.text())
-      .then((text) => setMarkdown(text));
-  }, [filePath]);
+    setMarkdown(mdcontent);
+  }, [mdcontent]);
 
   // Function to display the "Copy to Clipboard" button and logic
   const renderCodeBlock = ({ node, inline, className, children, ...props }) => {
@@ -68,7 +65,7 @@ const MarkdownDisplay = ({ filePath }) => {
   );
 };
 MarkdownDisplay.propTypes = {
-  filePath: PropTypes.string.isRequired,
+  mdcontent: PropTypes.string.isRequired,
 };
 
 export default MarkdownDisplay;

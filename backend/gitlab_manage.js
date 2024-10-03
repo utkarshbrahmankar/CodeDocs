@@ -129,13 +129,13 @@ router.delete('/deleteFile', async (req, res) => {
 
 //update page
 router.put('/updateFile', async (req, res) => {
-    const { projectId, filePath, content, commitMessage } = req.body;
+    const { projectId, filePath, content } = req.body;
     
     try {
         const response = await gitlabAPI.put(`/projects/${projectId}/repository/files/${encodeURIComponent(filePath)}`, {
             branch: 'main',
             content: content,
-            commit_message: commitMessage || 'Update file content',
+            commit_message:'Update file content',
         });
 
         res.json({ message: `File '${filePath}' updated successfully.`, data: response.data });

@@ -6,7 +6,7 @@ import MarkdownDisplay from "./MarkdownDisplay";
 function CodeUploader() {
   const [codeText, setCodeText] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
-  const [filePath, setFilePath] = useState("");
+  const [mdcontent, setmdcontent] = useState("");
   const [isUploading, setIsUploading] = useState(false);
 
   // Handle textarea change
@@ -52,6 +52,7 @@ function CodeUploader() {
           withCredentials: true,
         }
       );
+      setmdcontent(response.data.documentation);
       console.log("Documentation generated:", response.data.documentation);
      
     } catch (error) {
@@ -123,8 +124,8 @@ function CodeUploader() {
                 Generate Document
               </button>
 
-              {filePath ? (
-                <MarkdownDisplay filePath={filePath} />
+              {mdcontent ? (
+                <MarkdownDisplay mdcontent={mdcontent} />
               ) : (
                 <p>Click the button to generate documentation.</p>
               )}
