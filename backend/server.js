@@ -2,6 +2,7 @@ const express = require('express');
 const projectRoutes=require('./gitlab_manage')
 const authRoutes=require('./auth')
 const docsRoutes=require('./getdoc')
+const getproject=require('./displayprojects')
 const app = express();
 const PORT = 3001;
 const mongoose = require("mongoose");
@@ -29,6 +30,7 @@ app.use(express.json());
 app.use('/api/project',projectRoutes);
 app.use('/api/auth',authRoutes);
 app.use('/api/generate-docs',docsRoutes);
+app.use('/api/retrive',getproject);
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
