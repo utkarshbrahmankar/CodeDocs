@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 // File: CodeLab.jsx
 
 import React, { useState } from "react";
