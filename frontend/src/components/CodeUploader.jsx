@@ -6,7 +6,7 @@ import MarkdownDisplay from "./MarkdownDisplay";
 function CodeUploader() {
   const [codeText, setCodeText] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
-  const [filePath, setFilePath] = useState("");
+  const [mdcontent, setmdcontent] = useState("");
   const [isUploading, setIsUploading] = useState(false);
 
   // Handle textarea change
@@ -43,8 +43,7 @@ function CodeUploader() {
       const payload = { code: codeText };
       const headers = { "Content-Type": "application/json" };
 
-      // If a file was uploaded, you might want to handle it differently
-      // For this example, we're sending the code as text
+      
       const response = await axios.post(
         "http://localhost:3001/api/generate-docs",
         payload,
@@ -53,14 +52,12 @@ function CodeUploader() {
           withCredentials: true,
         }
       );
-      console.log("Documentation generated:", response.data.message);
-      const fullPath = response.data.filePath; // e.g., C:\Users\padol\OneDrive\Desktop\Pulzion Git Repo\frontend\generated_docs\documentation_1727729470631.md
-      const fileName = fullPath.split("\\").pop(); // Use '\\' for Windows paths
-      setFilePath(`http://localhost:3001/generated_docs/${fileName}`);
-      // alert("Documentation generated successfully!");
+      setmdcontent(response.data.documentation);
+      console.log("Documentation generated:", response.data.documentation);
+     
     } catch (error) {
       console.error("Error generating documentation:", error);
-    //   alert("Failed to generate documentation. Please try again.");
+   
     }
   };
 
@@ -127,8 +124,8 @@ function CodeUploader() {
                 Generate Document
               </button>
 
-              {filePath ? (
-                <MarkdownDisplay filePath={filePath} />
+              {mdcontent ? (
+                <MarkdownDisplay mdcontent={mdcontent} />
               ) : (
                 <p>Click the button to generate documentation.</p>
               )}
