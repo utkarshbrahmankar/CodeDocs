@@ -25,6 +25,7 @@ const CodeEditor = ({ username, roomid }) => {
   const [docLoading, setDocLoading] = useState(false); // New state for documentation generation loading
   const [toastMessage, setToastMessage] = useState(null);
   const [mdcontent, setmdcontent] = useState("");
+
   useEffect(() => {
     const codeRef = ref(database, "code-editor/" + roomid);
     onValue(codeRef, (snapshot) => {
@@ -39,6 +40,7 @@ const CodeEditor = ({ username, roomid }) => {
     setCode(value);
     set(ref(database, "code-editor/" + roomid), value);
   };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     console.log("handleSubmit");
@@ -47,8 +49,7 @@ const CodeEditor = ({ username, roomid }) => {
       const payload = { code: code };
       const headers = { "Content-Type": "application/json" };
 
-      // If a file was uploaded, you might want to handle it differently
-      // For this example, we're sending the code as text
+      // Sending the code as text
       const response = await axios.post(
         "http://localhost:3001/api/generate-docs",
         payload,
@@ -59,13 +60,8 @@ const CodeEditor = ({ username, roomid }) => {
       );
       console.log("Documentation generated:", response.data.documentation);
       setmdcontent(response.data.documentation);
-      //   const fullPath = response.data.filePath; // e.g., C:\Users\padol\OneDrive\Desktop\Pulzion Git Repo\frontend\generated_docs\documentation_1727729470631.md
-      //   const fileName = fullPath.split("\\").pop(); // Use '\\' for Windows paths
-      //   setFilePath(`http://localhost:3001/generated_docs/${fileName}`);
-      // alert("Documentation generated successfully!");
     } catch (error) {
       console.error("Error generating documentation:", error);
-      //   alert("Failed to generate documentation. Please try again.");
     }
   };
 
@@ -89,23 +85,6 @@ const CodeEditor = ({ username, roomid }) => {
     }
     setLoading(false);
   };
-
-  // // New function to handle documentation generation
-  // const generateDocumentation = async () => {
-  //     try {
-  //         setDocLoading(true);
-  //         // Mocking the API or logic to generate documentation, replace with actual logic
-  //         const documentation = `Documentation for the ${language} code:\n\n${code}`;
-  //         setOutput(documentation); // Display the documentation in the output area
-  //     } catch (error) {
-  //         setToastMessage({
-  //             type: 'error',
-  //             title: 'Error generating documentation',
-  //             description: error.message,
-  //         });
-  //     }
-  //     setDocLoading(false);
-  // };
 
   const getLanguageExtension = (language) => {
     switch (language) {
@@ -176,7 +155,7 @@ const CodeEditor = ({ username, roomid }) => {
                       setCode(CODE_SNIPPETS.javascript);
                   }
                 }}
-                className="w-full p-2 bg-gray-700  text-white border border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full p-2 bg-gray-900 text-white border border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
               >
                 <option value="javascript">JavaScript</option>
                 <option value="python">Python</option>
@@ -184,7 +163,7 @@ const CodeEditor = ({ username, roomid }) => {
                 <option value="cpp">C++</option>
               </select>
             </div>
-            <div className="border border-gray-600 rounded-lg overflow-hidden">
+            <div className="border border-gray-600 bg-gray-900 rounded-lg overflow-hidden">
               <CodeMirror
                 value={code}
                 height="400px"
@@ -264,18 +243,18 @@ const CodeEditor = ({ username, roomid }) => {
               <textarea
                 value={output}
                 readOnly
-                className="w-full h-full p-4 bg-gray-800 text-white border border-gray-600 rounded-lg resize-none"
+                className="w-full h-full p-4 bg-gray-900 text-white border border-gray-600 rounded-lg resize-none"
                 placeholder="Output will appear here..."
               />
             </div>
           </div>
         </div>
       </div>
-      {mdcontent ? (
-        <MarkdownDisplay mdcontent={mdcontent} />
-      ) : (
-        <p>Click the button to generate documentation.</p>
-      )}
+
+      <div>
+        {/* Markdown Display Section */}
+        {mdcontent ? <MarkdownDisplay mdcontent={mdcontent} /> : ""}
+      </div>
     </>
   );
 };

@@ -9,6 +9,7 @@ import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 const MarkdownDisplay = ({ mdcontent }) => {
   const [markdown, setMarkdown] = useState('');
+
   useEffect(() => {
     setMarkdown(mdcontent);
   }, [mdcontent]);
@@ -16,10 +17,10 @@ const MarkdownDisplay = ({ mdcontent }) => {
   // Function to display the "Copy to Clipboard" button and logic
   const renderCodeBlock = ({ node, inline, className, children, ...props }) => {
     const match = /language-(\w+)/.exec(className || '');
-    const codeContent = String(children).replace(/\n/, ''); // Get code content
+    const codeContent = String(children).replace(/\n$/, ''); // Trim trailing newline
 
     return !inline && match ? (
-      <div style={{ position: 'relative' }}>
+      <div className="relative mb-6">
         <SyntaxHighlighter
           style={materialDark}
           language={match[1]}
@@ -30,18 +31,8 @@ const MarkdownDisplay = ({ mdcontent }) => {
         </SyntaxHighlighter>
         <CopyToClipboard text={codeContent}>
           <button
-            style={{
-              position: 'absolute',
-              top: 10,
-              right: 10,
-              padding: '5px 10px',
-              background: '#4CAF50',
-              color: 'white',
-              border: 'none',
-              borderRadius: '5px',
-              cursor: 'pointer',
-            }}
-            onClick={() => alert('Code copied!')}
+            className="absolute top-2 right-2 bg-green-600 text-gray-300 px-3 py-1 rounded-md hover:bg-green-700 transition duration-200"
+            title="Copy to Clipboard"
           >
             Copy
           </button>
@@ -55,15 +46,18 @@ const MarkdownDisplay = ({ mdcontent }) => {
   };
 
   return (
-    <ReactMarkdown
-      components={{
-        code: renderCodeBlock, // Use custom code renderer
-      }}
-    >
-      {markdown}
-    </ReactMarkdown>
+    <div className=" mt-12 max-w-3xl mx-auto p-6 bg-gray-900 text-gray-400 rounded-lg">
+      <ReactMarkdown
+        components={{
+          code: renderCodeBlock, // Use custom code renderer
+        }}
+      >
+        {markdown}
+      </ReactMarkdown>
+    </div>
   );
 };
+
 MarkdownDisplay.propTypes = {
   mdcontent: PropTypes.string.isRequired,
 };
