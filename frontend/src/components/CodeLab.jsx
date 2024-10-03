@@ -1,9 +1,10 @@
-/* eslint-disable no-unused-vars */
-// File: CodeLab.jsx
 
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const CodeLab = () => {
+  const navigate = useNavigate();
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDomains, setSelectedDomains] = useState({
     AI: false,
@@ -156,7 +157,7 @@ const CodeLab = () => {
         {/* Add Tutorial Button at Bottom Right Corner */}
         <button
           onClick={() => {
-            // Implement add tutorial functionality here
+            navigate("/addproject");
             console.log("Add tutorial button clicked");
           }}
           className="absolute bottom-6 right-6 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"

@@ -143,6 +143,14 @@ const CodeEditor = ({ username, roomid }) => {
           </div>
         )}
 
+        <div className="mb-4">
+          <p>
+            <strong>Username:</strong> {username}
+          </p>
+          <p>
+            <strong>Room ID:</strong> {roomid}
+          </p>
+        </div>
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Code Editor Section */}
           <div className="flex-1">

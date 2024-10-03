@@ -5,7 +5,7 @@ function Tutorial() {
   const navigate = useNavigate();
 
   const handleTutClick = () => {
-    navigate("/codelab");
+    navigate("/addproject");
   };
   return (
     <div className="bg-black">

@@ -5,6 +5,8 @@ import Colab from './components/Colab.jsx'
 import CodeLab from './components/CodeLab.jsx';
 import SignIn from './components/SignIn.jsx';
 import Register from './components/Register.jsx';
+import ProjectForm from './components/ProjectForm.jsx';
+
 function App() {
   return (
     <>
@@ -17,6 +19,7 @@ function App() {
         <Route path="/codelab" element={<CodeLab/>} />
         <Route path="/login" element={<SignIn />} />
         <Route path="/register" element={<Register/>}/>
+        <Route path="/addproject" element={<ProjectForm />} />
       </Routes>
     </Router>
     </>
