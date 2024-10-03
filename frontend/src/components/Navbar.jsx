@@ -1,7 +1,13 @@
 /* eslint-disable no-unused-vars */
 import React from 'react'
+import { useNavigate } from "react-router-dom";
 
 function Navbar() {
+  const navigate = useNavigate();
+
+  const handleLoginClick = () => {
+    navigate("/login");
+  };
   return (
     <div>
       <header className="text-gray-600 body-font bg-black px-4 sm:px-20 py-2">
@@ -21,7 +27,7 @@ function Navbar() {
             </svg>
             <span className="ml-3 text-3xl text-green-600">CodeDocs</span>
           </a>
-          <button className="inline-flex items-center bg-green-600 py-2 px-3 focus:outline-none hover:bg-gray-700 rounded text-white border-black border-2">
+          <button onClick={handleLoginClick} className="inline-flex items-center bg-green-600 py-2 px-3 focus:outline-none hover:bg-gray-900 rounded text-white border-black border-2">
             Login
           </button>
         </div>

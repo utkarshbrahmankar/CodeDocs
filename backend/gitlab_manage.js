@@ -151,7 +151,7 @@ router.get('/listRepos', async (req, res) => {
             params:{
                 owned:true,
             }
-        });
+        })
         res.json({ message: 'Repositories retrieved successfully.', data: response.data });
     } catch (error) {
         // console.log(error)
