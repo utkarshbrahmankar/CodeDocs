@@ -59,10 +59,10 @@ const CodeEditor = ({ username, roomid }) => {
           withCredentials: true,
         }
       );
-      console.log("Documentation generated:", response.data.message);
-      const fullPath = response.data.filePath; // e.g., C:\Users\padol\OneDrive\Desktop\Pulzion Git Repo\frontend\generated_docs\documentation_1727729470631.md
-      const fileName = fullPath.split("\\").pop(); // Use '\\' for Windows paths
-      setFilePath(`http://localhost:3001/generated_docs/${fileName}`);
+      console.log("Documentation generated:", response.data.documentation);
+    //   const fullPath = response.data.filePath; // e.g., C:\Users\padol\OneDrive\Desktop\Pulzion Git Repo\frontend\generated_docs\documentation_1727729470631.md
+    //   const fileName = fullPath.split("\\").pop(); // Use '\\' for Windows paths
+    //   setFilePath(`http://localhost:3001/generated_docs/${fileName}`);
       // alert("Documentation generated successfully!");
     } catch (error) {
       console.error("Error generating documentation:", error);
