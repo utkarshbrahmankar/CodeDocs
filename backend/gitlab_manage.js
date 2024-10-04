@@ -144,6 +144,26 @@ router.put('/updateFile', async (req, res) => {
     }
 });
 
+router.post('/getFileContent', async (req, res) => {
+    const { projectId, filePath } = req.body;
+    console.log(req.body)
+    try {
+        const response = await gitlabAPI.get(`/projects/${projectId}/repository/files/${encodeURIComponent(filePath)}`, {
+            params: {
+                ref: 'main' 
+            }
+        });
+
+        const fileData = response.data;
+        const fileContent = Buffer.from(fileData.content, 'base64').toString('utf8');
+
+        res.json({ message: `File '${filePath}' retrieved successfully.`, content: fileContent });
+    } catch (error) {
+        res.status(500).json({ error: 'Error retrieving file content', details: error.message });
+    }
+});
+
+
 //disply tutorial
 router.get('/listRepos', async (req, res) => {
     try {

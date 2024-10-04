@@ -5,10 +5,6 @@ import axios from "axios";
 const CodeLab = () => {
   const navigate = useNavigate();
 
-  const handleTutorialClick = () => {
-    navigate("/project");
-  };
-
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDomains, setSelectedDomains] = useState({
     AI: false,
@@ -132,9 +128,8 @@ const CodeLab = () => {
           </div>
         </div>
 
-        {/* Tutorial Grid */}
         <div className="flex-1 overflow-y-auto">
-          <div className="px-12 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ">
+          <div className="px-12 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {loading ? (
               <p className="text-white">Loading tutorials...</p>
             ) : error ? (
@@ -142,14 +137,14 @@ const CodeLab = () => {
             ) : tutorials.length > 0 ? (
               tutorials.map((tutorial) => (
                 <div
-                  id={tutorial.repo_id} onClick={handleTutorialClick}
+                  id={tutorial.repo_id} 
+                  onClick={() => navigate(`/project/${tutorial.repo_id}`)}
                   className="bg-white bg-opacity-10 backdrop-blur-md border border-gray-700 p-4 shadow-md rounded-lg transform transition duration-300 hover:scale-105 hover:shadow-lg"
                 >
                   <h3 className="text-xl text-green-500 font-bold mb-2">
                     {tutorial.name}
                   </h3>
                   <p className="text-gray-500">{tutorial.description}</p>
-                  {/* <p className="text-gray-400">Repo ID: {tutorial.repo_id}</p> */}
                 </div>
               ))
             ) : (
@@ -158,7 +153,6 @@ const CodeLab = () => {
           </div>
         </div>
 
-        {/* Add Tutorial Button at Bottom Right Corner */}
         <button
           onClick={() => {
             navigate("/addproject");
@@ -166,7 +160,6 @@ const CodeLab = () => {
           }}
           className="absolute bottom-6 right-6 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
         >
-          {/* Plus SVG Icon */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="h-6 w-6 mr-2"

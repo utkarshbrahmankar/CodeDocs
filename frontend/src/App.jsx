@@ -22,7 +22,7 @@ function App() {
         <Route path="/login" element={<SignIn />} />
         <Route path="/register" element={<Register/>}/>
         <Route path="/addproject" element={<ProjectForm />} />
-        <Route path="/project" element={<Project />} />
+        <Route path="/project/:repo_id" element={<Project />} />
         <Route path="/projectown" element={<ProjectOwn />} />
       </Routes>
     </Router>

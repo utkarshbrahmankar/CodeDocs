@@ -1,38 +1,72 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import MarkdownDisplay from "./MarkdownDisplay"; 
+import { useParams } from "react-router-dom";
 
 function Project() {
-  // State to track the current step/page
   const [currentStep, setCurrentStep] = useState(1);
-
-  // Array of steps for sidebar and content
-  const steps = [
-    { title: "Before you begin", content: "This is the content for 'Before you begin'." },
-    { title: "Prompt design", content: "This is the content for 'Prompt design'." },
-    { title: "Code checkout", content: "This is the content for 'Code checkout'." },
-    { title: "Set up your Firebase project", content: "This is the content for 'Set up your Firebase project'." },
-    { title: "Update Gradle imports", content: "This is the content for 'Update Gradle imports'." },
-    { title: "Kotlin integration", content: "This is the content for 'Kotlin integration'." },
-    { title: "Conclusion", content: "This is the content for 'Conclusion'." }
-  ];
-
-  // Handlers for Next and Back buttons
+  const [pages, setPages] = useState([]);
+  const [mdContent, setMdContent] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const { repo_id } = useParams();
+ 
   const handleNext = () => {
-    if (currentStep < steps.length) setCurrentStep(currentStep + 1);
+    if (currentStep < pages.length) setCurrentStep(currentStep + 1);
   };
 
   const handleBack = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1);
   };
 
+  useEffect(() => {
+    const fetchPages = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.post("http://localhost:3001/api/retrive/listpages", {
+          repo_id: repo_id,  
+        }, {
+          withCredentials: true,
+        });
+        setPages(response.data.pages);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPages();
+  }, [repo_id]);
+
+  useEffect(() => {
+    const fetchMdContent = async () => {
+      if (pages.length > 0) {
+        try {
+          const response = await axios.post("http://localhost:3001/api/project/getFileContent", 
+            { projectId: repo_id, filePath: pages[currentStep - 1] },  
+            {withCredentials: true,
+          });
+          console.log(response.data.content)
+          setMdContent(response.data.content);
+        } catch (error) {
+          setError(error.message);
+        }
+      }
+    };
+    fetchMdContent();
+  }, [currentStep, pages]);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
   return (
     <div className="min-h-screen flex">
-      {/* Sidebar Navigation */}
       <aside className="w-1/4 bg-slate-950 border-4 border-slate-800 shadow-lg p-4 flex flex-col justify-between">
-       
-        <div className="mt-2"> {/* Reduced margin */}
-        <h1 className="text-green-600 text-2xl text-center font-bold bg-slate-900 p-2 mb-6">Project Name</h1>
+        <div className="mt-2">
+          <h1 className="text-green-600 text-2xl text-center font-bold bg-slate-900 p-2 mb-6">Project Name</h1>
           <ul className="space-y-2">
-            {steps.map((step, index) => (
+            {pages.map((step, index) => (
               <li
                 key={index}
                 className={`cursor-pointer p-2 rounded ${
@@ -42,16 +76,14 @@ function Project() {
                 }`}
                 onClick={() => setCurrentStep(index + 1)}
               >
-                {index + 1}. {step.title}
+                {index + 1}. {step}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Author and Date Information */}
         <div className="mt-0 text-gray-400">
           <div className="flex items-center mb-2">
-            {/* Author SVG Icon */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -69,7 +101,6 @@ function Project() {
             <span className="text-sm text-green-600">Written by John Doe</span>
           </div>
           <div className="flex items-center">
-            {/* Calendar SVG Icon */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -89,30 +120,21 @@ function Project() {
         </div>
       </aside>
 
-      {/* Main Content Area */}
       <main className="flex-1 bg-slate-900 p-8">
-        {/* Step Header */}
         <h1 className="text-2xl text-green-500 font-bold mb-2">
-          {currentStep}. {steps[currentStep - 1].title}
+          {currentStep}. {pages[currentStep - 1]}
         </h1>
-        <p className="text-gray-400 mb-4">{steps[currentStep - 1].content}</p>
+        
 
-        {/* Example Box (optional, you can conditionally show this if needed) */}
-        <div className="bg-gray-50 border border-gray-300 rounded p-4 mt-6">
-          <h3 className="font-semibold text-lg mb-2">Example:</h3>
-          <p className="text-gray-600">
-            This is an example content box. It can contain additional information related to the current step.
-          </p>
-        </div>
+        <MarkdownDisplay mdcontent={mdContent} />
 
-        {/* Navigation Buttons */}
         <div className="flex justify-between mt-8">
           {currentStep > 1 && (
             <button className="px-4 py-2 rounded bg-gray-300 text-gray-800" onClick={handleBack}>
               Back
             </button>
           )}
-          {currentStep < steps.length && (
+          {currentStep < pages.length && (
             <button className="px-4 py-2 rounded bg-green-600 text-white" onClick={handleNext}>
               Next
             </button>
