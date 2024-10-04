@@ -22,10 +22,6 @@ const projectSchema = new Schema({
     type: String,
     required: false,
   },
-  category:{
-    type: String,
-    required: false,
-  },
   pages: [
     {
       type: String, 

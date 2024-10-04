@@ -4,7 +4,7 @@ const {Project, User} = require("./models");
 const verifyToken = require("./middleware");
 
 
-router.post('/allprojects', async (req, res) => {
+router.get('/allprojects', async (req, res) => {
     try {
         const projects = await Project.find({}, 'name repo_id description');
         res.json({ projects });
