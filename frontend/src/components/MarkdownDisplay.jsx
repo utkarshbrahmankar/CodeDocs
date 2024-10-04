@@ -1,14 +1,14 @@
 /* eslint-disable no-unused-vars */
 // MarkdownDisplay.jsx
-import React, { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
-import ReactMarkdown from 'react-markdown';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { materialDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { CopyToClipboard } from 'react-copy-to-clipboard';
+import React, { useEffect, useState } from "react";
+import PropTypes from "prop-types";
+import ReactMarkdown from "react-markdown";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { materialDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { CopyToClipboard } from "react-copy-to-clipboard";
 
 const MarkdownDisplay = ({ mdcontent }) => {
-  const [markdown, setMarkdown] = useState('');
+  const [markdown, setMarkdown] = useState("");
 
   useEffect(() => {
     setMarkdown(mdcontent);
@@ -16,19 +16,19 @@ const MarkdownDisplay = ({ mdcontent }) => {
 
   // Function to download markdown content as a .md file
   const downloadMarkdownFile = () => {
-    const blob = new Blob([markdown], { type: 'text/markdown' });
+    const blob = new Blob([markdown], { type: "text/markdown" });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = url;
-    link.download = 'content.md';
+    link.download = "content.md";
     link.click();
     URL.revokeObjectURL(url); // Clean up
   };
 
   // Function to display the "Copy to Clipboard" button and logic
   const renderCodeBlock = ({ node, inline, className, children, ...props }) => {
-    const match = /language-(\w+)/.exec(className || '');
-    const codeContent = String(children).replace(/\n$/, ''); // Trim trailing newline
+    const match = /language-(\w+)/.exec(className || "");
+    const codeContent = String(children).replace(/\n$/, ""); // Trim trailing newline
 
     return !inline && match ? (
       <div className="relative mb-6">
@@ -57,12 +57,14 @@ const MarkdownDisplay = ({ mdcontent }) => {
   };
 
   return (
-    <div>
+    <div >
+      <h1 className="text-2xl font-bold mb-4 text-green-400 text-center pt-12">Documentation</h1>
       {/* Render Markdown with custom code block renderer */}
       <ReactMarkdown
         components={{
           code: renderCodeBlock,
         }}
+        className="text-gray-300"
       >
         {markdown}
       </ReactMarkdown>
@@ -71,13 +73,13 @@ const MarkdownDisplay = ({ mdcontent }) => {
       <button
         onClick={downloadMarkdownFile}
         style={{
-          marginTop: '20px',
-          padding: '10px 15px',
-          background: '#007BFF',
-          color: 'white',
-          border: 'none',
-          borderRadius: '5px',
-          cursor: 'pointer',
+          marginTop: "20px",
+          padding: "10px 15px",
+          background: "#007BFF",
+          color: "white",
+          border: "none",
+          borderRadius: "5px",
+          cursor: "pointer",
         }}
       >
         Download Markdown File
