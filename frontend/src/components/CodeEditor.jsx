@@ -17,9 +17,9 @@ import Navbar from "./Navbar.jsx";
 import MarkdownDisplay from "./MarkdownDisplay";
 
 const CodeEditor = ({ username, roomid }) => {
-  const [code, setCode] = useState(CODE_SNIPPETS.javascript);
+  const [code, setCode] = useState(CODE_SNIPPETS.cpp);
   const [filePath, setFilePath] = useState("");
-  const [language, setLanguage] = useState("javascript");
+  const [language, setLanguage] = useState("cpp");
   const [output, setOutput] = useState("Run Your Code......");
   const [loading, setLoading] = useState(false);
   const [docLoading, setDocLoading] = useState(false); // New state for documentation generation loading
@@ -88,10 +88,10 @@ const CodeEditor = ({ username, roomid }) => {
 
   const getLanguageExtension = (language) => {
     switch (language) {
-      case "javascript":
-        return javascript();
       case "cpp":
         return cpp();
+      case "javascript":
+        return javascript();
       case "java":
         return java();
       case "python":

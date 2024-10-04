@@ -41,8 +41,8 @@ function SignIn() {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-black">
-      <div className="w-full max-w-md p-8 space-y-6 bg-gray-800 border-gray-500 rounded-md shadow-lg">
-        <h2 className="text-2xl font-bold text-center text-green-500">Sign in to your account</h2>
+      <div className="max-w-md w-full p-8 space-y-6 bg-gray-800 border-gray-500 rounded-md shadow-lg">
+        <h2 className="text-2xl font-bold text-center text-green-500">Sign in</h2>
 
         <form onSubmit={handleLoginClick} className="mt-8 space-y-6">
           <div className="rounded-md shadow-sm space-y-4">
