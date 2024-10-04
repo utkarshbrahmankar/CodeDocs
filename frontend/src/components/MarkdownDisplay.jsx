@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-//MarkdownDisplay.jsx
+// MarkdownDisplay.jsx
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import ReactMarkdown from 'react-markdown';
@@ -13,6 +13,17 @@ const MarkdownDisplay = ({ mdcontent }) => {
   useEffect(() => {
     setMarkdown(mdcontent);
   }, [mdcontent]);
+
+  // Function to download markdown content as a .md file
+  const downloadMarkdownFile = () => {
+    const blob = new Blob([markdown], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'content.md';
+    link.click();
+    URL.revokeObjectURL(url); // Clean up
+  };
 
   // Function to display the "Copy to Clipboard" button and logic
   const renderCodeBlock = ({ node, inline, className, children, ...props }) => {
@@ -46,14 +57,31 @@ const MarkdownDisplay = ({ mdcontent }) => {
   };
 
   return (
-    <div className=" mt-12 max-w-3xl mx-auto p-6 bg-gray-900 text-gray-400 rounded-lg">
+    <div>
+      {/* Render Markdown with custom code block renderer */}
       <ReactMarkdown
         components={{
-          code: renderCodeBlock, // Use custom code renderer
+          code: renderCodeBlock,
         }}
       >
         {markdown}
       </ReactMarkdown>
+
+      {/* Button to download the markdown file */}
+      <button
+        onClick={downloadMarkdownFile}
+        style={{
+          marginTop: '20px',
+          padding: '10px 15px',
+          background: '#007BFF',
+          color: 'white',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer',
+        }}
+      >
+        Download Markdown File
+      </button>
     </div>
   );
 };
