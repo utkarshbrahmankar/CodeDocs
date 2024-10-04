@@ -5,9 +5,11 @@ import { useState } from "react";
 
 function Register() {
 
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [email, setEmail] = useState("");
+  const[username, setUsername] = useState('');
+  const[email, setEmail] = useState('');
+  const[password, setPassword] = useState('');
+
+  const [formData, setFormData] = useState({username : '', email: '', password: '' });
 
   const navigate = useNavigate();
 
@@ -18,21 +20,27 @@ function Register() {
     navigate("/login");
   };
 
+  // const handleChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setFormData({
+  //     ...formData,
+  //     [name]: value
+  //   });
+  // };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post("http://localhost:3001/register", {
+      const response = await axios.post('http://localhost:3001/api/register', {
         username,
         email,
-        password,
+        password
       });
-      console.log(response.data);
-      // Redirect the user after successful registration
-      navigate("/login");
+      console.log(response.data);      
+      alert('Data stored successfully!');
     } catch (error) {
-      console.error("Error:", error);
-      // Show error message to the user
-      alert("Registration failed. Try again.");
+      console.error('Error storing data:', error);
+      alert('Failed to store data');
     }
   }
   
@@ -119,7 +127,7 @@ function Register() {
            
             <button 
               type="submit"
-              onClick={handleRegisterClick}
+              
               className="w-1/3 px-auto flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
             >
              Register

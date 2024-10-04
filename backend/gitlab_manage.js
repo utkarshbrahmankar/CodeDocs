@@ -21,34 +21,28 @@ const gitlabAPI = axios.create({
 
 
 
-//add tutorial
-router.post('/createNewRepo',verifyToken, async (req, res) => {
-    const { projectName, description } = req.body;
+router.post('/createNewRepo', async (req, res) => {
+    const { projectName, category, description } = req.body;
     try {
+        // Check if a project with the same name already exists
         let existingProject = await Project.findOne({ name: projectName });
-
         if (existingProject) {
             return res.status(400).json({ message: 'Project already exists with the same name' });
         }
-
-        const response = await gitlabAPI.post('/projects', {
-            name: projectName,
-            visibility: 'private',
-        });
-
+        // Create a new project and save it to the database
         const newProject = new Project({
             name: projectName,
-            repo_id: response.data.id,  
-            description
+            category,
+            description,
+            repo_id: Math.random().toString(36).substring(7),  // Example repo_id, you can generate this as needed
+            pages: []
         });
-        await newProject.save();
-        const user = await User.findById(req.userId); 
 
-        user.projects.push(newProject._id); 
-        await user.save();
-        res.json({ message: `Repository '${projectName}' created successfully.`, data: response.data });
+        await newProject.save(); // Save the project to the MongoDB collection
+
+        res.status(200).json({ message: 'Project created successfully', data: newProject });
     } catch (error) {
-        res.status(500).json({ error: 'Error creating repository', details: error.message });
+        res.status(500).json({ message: 'Error creating project', error: error.message });
     }
 });
 
