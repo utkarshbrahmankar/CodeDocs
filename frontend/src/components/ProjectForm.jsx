@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'; // For navigating to /addfiles a
 
 function ProjectForm() {
  
-  const [name, setName] = useState('');
+  const [projectName, setprojectName] = useState('');
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
   const [pages, setPages] = useState([]);
@@ -33,8 +33,10 @@ function ProjectForm() {
   
   
     try {
-      console.log(name,category,description);
-      const response = await axios.post('http://localhost:3001/api/createNewRepo', {name,category,description});
+      console.log(projectName,category,description);
+      const response = await axios.post('http://localhost:3001/api/project/createNewRepo', {projectName,description},
+        {withCredentials: true,}
+      );
       console.log(response.data);
       alert('Data stored successfully!');
     } catch (error) {
@@ -59,10 +61,10 @@ function ProjectForm() {
                     <label htmlFor="name" className="leading-7 text-sm text-gray-300">Project Name</label>
                     <input
                       type="text"
-                      id="name"
-                      name="name"
+                      id="projectName"
+                      name="projectName"
                      
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => setprojectName(e.target.value)}
                       className="w-full bg-gray-800 bg-opacity-50 rounded border border-gray-700 focus:border-green-500 focus:bg-gray-800 focus:ring-2 focus:ring-green-500 text-base outline-none text-gray-100 py-2 px-4 leading-8 transition-colors duration-200 ease-in-out"
                       placeholder="Enter project name"
                       required

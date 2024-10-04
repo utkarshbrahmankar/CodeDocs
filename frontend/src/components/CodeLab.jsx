@@ -1,6 +1,6 @@
-
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const CodeLab = () => {
   const navigate = useNavigate();
@@ -13,6 +13,9 @@ const CodeLab = () => {
     DataScience: false,
     CloudComputing: false,
   });
+  const [tutorials, setTutorials] = useState([]); 
+  const [loading, setLoading] = useState(true); 
+  const [error, setError] = useState(null); 
 
   const handleSearch = (e) => {
     setSearchQuery(e.target.value);
@@ -31,44 +34,33 @@ const CodeLab = () => {
     console.log("Selected Domains:", selectedDomains);
   };
 
-  // Sample tutorials data (you can replace this with dynamic data as needed)
-  const tutorials = [
-    {
-      title: "React Basics",
-      description: "Learn the fundamentals of React.js in this beginner-friendly tutorial.",
-    },
-    {
-      title: "Introduction to Machine Learning",
-      description: "Get started with Machine Learning concepts and algorithms.",
-    },
-    {
-      title: "AI in Web Development",
-      description: "Explore how AI can be integrated into modern web applications.",
-    },
-    {
-      title: "Advanced Cloud Computing",
-      description: "Deep dive into cloud architectures and services.",
-    },
-    {
-      title: "Data Science with Python",
-      description: "Master data analysis and visualization using Python.",
-    },
-    // Add more tutorials as needed
-  ];
+  // Fetch tutorials from the API
+  useEffect(() => {
+    const fetchTutorials = async () => {
+      try {
+        const response = await axios.get("http://localhost:3001/api/retrive/allprojects");
+        setTutorials(response.data.projects); 
+      } catch (error) {
+        setError(error.message); 
+      } finally {
+        setLoading(false); 
+      }
+    };
+
+    fetchTutorials();
+  }, []);
 
   return (
     <div className="flex h-screen">
       {/* Sidebar */}
-      <aside className="w-64 bg-black border-2  border-gray-800 text-green-400 p-4 flex flex-col justify-between">
+      <aside className="w-64 bg-black border-2 border-gray-800 text-green-400 p-4 flex flex-col justify-between">
         <div>
           {/* Logo and Title */}
           <div className="flex items-center justify-center h-16 bg-black border-b mb-4 p-2 rounded">
-            
             <h1 className="text-3xl font-bold">CodeLab</h1>
           </div>
 
           {/* Domains */}
-         
           <ul className="flex-1 overflow-y-auto">
             {Object.keys(selectedDomains).map((domain) => (
               <li
@@ -98,8 +90,6 @@ const CodeLab = () => {
             ))}
           </ul>
         </div>
-
-       
       </aside>
 
       {/* Main Content */}
@@ -129,28 +119,38 @@ const CodeLab = () => {
               />
             </svg>
             {/* Search Button */}
-          <button
-            onClick={handleSearchButtonClick}
-            className="ml-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
-          >
-            Search
-          </button>
+            <button
+              onClick={handleSearchButtonClick}
+              className="ml-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
+            >
+              Search
+            </button>
           </div>
-          
         </div>
 
         {/* Tutorial Grid */}
         <div className="flex-1 overflow-y-auto">
           <div className="px-12 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {tutorials.map((tutorial, index) => (
-              <div
-                key={index}
-                className="bg-white bg-opacity-10 backdrop-blur-md  border border-gray-700 p-4 shadow-md rounded-lg transform transition duration-300 hover:scale-105 hover:shadow-lg"
-              >
-                <h3 className="text-xl text-green-500 font-bold mb-2">{tutorial.title}</h3>
-                <p className="text-gray-500">{tutorial.description}</p>
-              </div>
-            ))}
+            {loading ? (
+              <p className="text-white">Loading tutorials...</p>
+            ) : error ? (
+              <p className="text-red-500">Error: {error}</p>
+            ) : tutorials.length > 0 ? (
+              tutorials.map((tutorial) => (
+                <div
+                  id={tutorial.repo_id}
+                  className="bg-white bg-opacity-10 backdrop-blur-md border border-gray-700 p-4 shadow-md rounded-lg transform transition duration-300 hover:scale-105 hover:shadow-lg"
+                >
+                  <h3 className="text-xl text-green-500 font-bold mb-2">
+                    {tutorial.name}
+                  </h3>
+                  <p className="text-gray-500">{tutorial.description}</p>
+                  {/* <p className="text-gray-400">Repo ID: {tutorial.repo_id}</p> */}
+                </div>
+              ))
+            ) : (
+              <p className="text-white">No tutorials found.</p>
+            )}
           </div>
         </div>
 
