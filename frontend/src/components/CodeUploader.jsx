@@ -5,6 +5,7 @@ import MarkdownDisplay from "./MarkdownDisplay";
 
 function CodeUploader() {
   const [codeText, setCodeText] = useState("");
+  const [extraPrompt, setextraPrompt] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
   const [mdcontent, setmdcontent] = useState("");
   const [isUploading, setIsUploading] = useState(false);
@@ -13,6 +14,9 @@ function CodeUploader() {
   const handleTextChange = (event) => {
     setCodeText(event.target.value);
     setSelectedFile(null); // Clear any selected file when text is entered
+  };
+  const handlepromptChange = (event) => {
+    setextraPrompt(event.target.value); // Clear any selected file when text is entered
   };
 
   // Handle file selection
@@ -34,16 +38,20 @@ function CodeUploader() {
     }
   };
 
-  // Handle form submission
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     console.log("handleSubmit");
-
+  
     try {
-      const payload = { code: codeText };
-      const headers = { "Content-Type": "application/json" };
-
+      // Assuming extraPrompt is a state or variable available in your component
+      const payload = {
+        code: codeText,
+        extraPrompt: extraPrompt // Add extraPrompt to the payload
+      };
       
+      const headers = { "Content-Type": "application/json" };
+  
       const response = await axios.post(
         "http://localhost:3001/api/generate-docs",
         payload,
@@ -52,14 +60,15 @@ function CodeUploader() {
           withCredentials: true,
         }
       );
+      
       setmdcontent(response.data.documentation);
       console.log("Documentation generated:", response.data.documentation);
-     
+  
     } catch (error) {
       console.error("Error generating documentation:", error);
-   
     }
   };
+  
 
   return (
     <div className="bg-black">
@@ -88,6 +97,14 @@ function CodeUploader() {
                   value={codeText}
                   onChange={handleTextChange}
                   placeholder="Paste your code here or upload a file..."
+                ></textarea>
+                  <textarea
+                  id="code-textarea"
+                  rows="15"
+                  className="w-full h-20 bg-gray-800 bg-opacity-50 rounded focus:ring-2 focus:ring-green-200 focus:bg-transparent border border-gray-300 focus:border-green-500 text-base outline-none text-gray-200 py-2 px-3 resize-none transition-colors duration-200 ease-in-out"
+                  value={extraPrompt}
+                  onChange={handlepromptChange}
+                  placeholder="Provide extra prompt for Custom Generation of Documentation"
                 ></textarea>
               </div>
 
