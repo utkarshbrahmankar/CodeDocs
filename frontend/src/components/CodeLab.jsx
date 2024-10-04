@@ -29,12 +29,11 @@ const CodeLab = () => {
   };
 
   const handleSearchButtonClick = () => {
-    // Implement search functionality here
     console.log("Searching for:", searchQuery);
     console.log("Selected Domains:", selectedDomains);
   };
 
-  // Fetch tutorials from the API
+ 
   useEffect(() => {
     const fetchTutorials = async () => {
       try {
@@ -52,15 +51,15 @@ const CodeLab = () => {
 
   return (
     <div className="flex h-screen">
-      {/* Sidebar */}
+     
       <aside className="w-64 bg-black border-2 border-gray-800 text-green-400 p-4 flex flex-col justify-between">
         <div>
-          {/* Logo and Title */}
+         
           <div className="flex items-center justify-center h-16 bg-black border-b mb-4 p-2 rounded">
             <h1 className="text-3xl font-bold">CodeLab</h1>
           </div>
 
-          {/* Domains */}
+         
           <ul className="flex-1 overflow-y-auto">
             {Object.keys(selectedDomains).map((domain) => (
               <li
@@ -92,9 +91,9 @@ const CodeLab = () => {
         </div>
       </aside>
 
-      {/* Main Content */}
+     
       <main className="flex-1 p-6 flex flex-col bg-black relative">
-        {/* Search Bar with Button */}
+       
         <div className="mb-4 flex items-center pb-12 px-12">
           <div className="relative flex-1">
             <input
@@ -118,7 +117,7 @@ const CodeLab = () => {
                 d="M8 11a4 4 0 118 0 4 4 0 01-8 0zm6 8l6-6"
               />
             </svg>
-            {/* Search Button */}
+            
             <button
               onClick={handleSearchButtonClick}
               className="ml-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
@@ -153,29 +152,7 @@ const CodeLab = () => {
           </div>
         </div>
 
-        {/* <button
-          onClick={() => {
-            navigate("/addproject");
-            console.log("Add tutorial button clicked");
-          }}
-          className="absolute bottom-6 right-6 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6 mr-2"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M12 4v16m8-8H4"
-            />
-          </svg>
-          Add Tutorial
-        </button> */}
+       
       </main>
     </div>
   );

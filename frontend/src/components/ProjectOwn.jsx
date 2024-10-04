@@ -4,7 +4,6 @@ import MarkdownDisplay from "./MarkdownDisplay";
 import { useParams } from "react-router-dom";
 
 function Project() {
-  // State to track the current step/page
   const [currentStep, setCurrentStep] = useState(1);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newStepTitle, setNewStepTitle] = useState("");
@@ -13,7 +12,6 @@ function Project() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { repo_id } = useParams();
-  // Array of steps for sidebar and content
   
   const handleAddStep = async() => {
     if (newStepTitle.trim()) {
@@ -86,10 +84,9 @@ function Project() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Sidebar Navigation */}
       <aside className="w-1/4 bg-slate-950 border-4 border-slate-800 shadow-lg p-4 flex flex-col justify-between relative">
        
-        <div className="mt-2"> {/* Reduced margin */}
+        <div className="mt-2"> 
         <h1 className="text-green-600 text-2xl text-center font-bold bg-slate-900 p-2 mb-6">Project Name</h1>
           <ul className="space-y-2">
             {pages.map((step, index) => (
@@ -108,10 +105,8 @@ function Project() {
           </ul>
         </div>
 
-        {/* Author and Date Information */}
         <div className="mt-0 text-gray-400">
           <div className="flex items-center mb-2">
-            {/* Author SVG Icon */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"

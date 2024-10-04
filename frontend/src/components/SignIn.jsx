@@ -27,14 +27,14 @@ function SignIn() {
         );
         
         if (response.status === 200) {
-            // If login successful, save token (if needed) and redirect
+           
             localStorage.setItem('authToken', response.data.token);
-            navigate("/"); // Redirect to a dashboard or another protected page
+            navigate("/"); 
         }
     } catch (error) {
         console.log(error);
         if (error.response && error.response.data.message) {
-            // Handle specific error messages returned from the backend (e.g., user not registered)
+           
             setErrorMessage(error.response.data.message);
         } else {
             setErrorMessage("Something went wrong. Please try again.");
@@ -101,7 +101,7 @@ function SignIn() {
           </div>
         </form>
 
-        {/* Error message display */}
+      
         {errorMessage && <p className="text-red-500 text-sm">{errorMessage}</p>}
       </div>
     </div>

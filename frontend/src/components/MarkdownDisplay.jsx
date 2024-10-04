@@ -12,7 +12,6 @@ const MarkdownDisplay = ({ mdcontent }) => {
     setMarkdown(mdcontent);
   }, [mdcontent]);
 
-  // Function to download markdown content as a .md file
   const downloadMarkdownFile = () => {
     const blob = new Blob([markdown], { type: "text/markdown" });
     const url = URL.createObjectURL(blob);
@@ -20,13 +19,12 @@ const MarkdownDisplay = ({ mdcontent }) => {
     link.href = url;
     link.download = "content.md";
     link.click();
-    URL.revokeObjectURL(url); // Clean up
+    URL.revokeObjectURL(url); 
   };
 
-  // Function to display the "Copy to Clipboard" button and logic
   const renderCodeBlock = ({ node, inline, className, children, ...props }) => {
     const match = /language-(\w+)/.exec(className || "");
-    const codeContent = String(children).replace(/\n$/, ""); // Trim trailing newline
+    const codeContent = String(children).replace(/\n$/, ""); 
 
     return !inline && match ? (
       <div className="relative mb-6">
@@ -57,7 +55,7 @@ const MarkdownDisplay = ({ mdcontent }) => {
   return (
     <div >
       <h1 className="text-2xl font-bold mb-4 text-green-400 text-center pt-4">Documentation</h1>
-      {/* Render Markdown with custom code block renderer */}
+    
       <ReactMarkdown
         components={{
           code: renderCodeBlock,
@@ -67,7 +65,6 @@ const MarkdownDisplay = ({ mdcontent }) => {
         {markdown}
       </ReactMarkdown>
 
-      {/* Button to download the markdown file */}
       <button
         onClick={downloadMarkdownFile}
         style={{

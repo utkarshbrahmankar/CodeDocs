@@ -7,27 +7,8 @@ function ProjectForm() {
   const [projectName, setprojectName] = useState('');
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
-  const [pages, setPages] = useState([]);
 
-  // const [formData, setFormData] = useState({
-  //   name: '',
-  //   category: '',
-  //   description: '',
-  //   repo_id: '',
-  //   pages: []
-  // });
 
-  const navigate = useNavigate(); // React Router's hook for navigation
-
-  // Handling form data change
-  // const handleInputChange = (e) => {
-  //   setFormData({
-  //     ...formData,
-  //     [e.target.name]: e.target.value
-  //   });
-  // };
-
-  // Submitting the form
   const handleSubmit = async (e) => {
     e.preventDefault();
   
@@ -78,7 +59,7 @@ function ProjectForm() {
                       id="category"
                       name="category"
                      
-                      onChange={(e) => setCategory(e.target.value)} // Update the category state 
+                      onChange={(e) => setCategory(e.target.value)} 
                       className="w-full bg-gray-800 bg-opacity-50 rounded border border-gray-700 focus:border-green-500 focus:bg-gray-800 focus:ring-2 focus:ring-green-500 text-base outline-none text-gray-100 py-2 px-4 leading-8 transition-colors duration-200 ease-in-out"
                       required
                     >

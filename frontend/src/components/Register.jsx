@@ -21,13 +21,7 @@ function Register() {
     navigate("/login");
   };
 
-  // const handleChange = (e) => {
-  //   const { name, value } = e.target;
-  //   setFormData({
-  //     ...formData,
-  //     [name]: value
-  //   });
-  // };
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -104,25 +98,7 @@ function Register() {
             </div>
           </div>
 
-          {/* <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <input
-                id="remember-me"
-                name="remember-me"
-                type="checkbox"
-                className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
-              />
-              <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-300">
-                Remember me
-              </label>
-            </div>
-
-            <div className="text-sm">
-              <a href="#" className="font-medium text-green-600 hover:text-green-500">
-                Forgot password?
-              </a>
-            </div>
-          </div> */}
+         
 
           <div className="flex items-center justify-between">
            
@@ -145,23 +121,7 @@ function Register() {
         </form>
       
 
-        {/* <div className="mt-6">
-          <p className="text-center text-sm text-gray-300">Or continue with</p>
-          <div className="mt-2 flex justify-center space-x-4">
-            <button className="flex items-center justify-center w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
-             
-              Google
-            </button>
-            <button className="flex items-center justify-center w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
-              <img
-                src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
-                alt="GitHub"
-                className="w-5 h-5 mr-2"
-              />
-              GitHub
-            </button>
-          </div>
-        </div> */}
+        
       </div>
     </div>
   );
