@@ -22,6 +22,7 @@ const gitlabAPI = axios.create({
 
 
 router.post('/createNewRepo',verifyToken, async (req, res) => {
+    console.log("atbackend");
     const { projectName, description } = req.body;
     try {
         let existingProject = await Project.findOne({ name: projectName });
@@ -45,7 +46,7 @@ router.post('/createNewRepo',verifyToken, async (req, res) => {
 
         user.projects.push(newProject._id); 
         await user.save();
-        res.json({ `message: Repository ${projectName} created successfully, data: response.data` });
+        res.json({ message: `Repository '${projectName}' created successfully.`, data: response.data });
     } catch (error) {
         res.status(500).json({ error: 'Error creating repository', details: error.message });
     }
@@ -183,4 +184,3 @@ router.get('/listCommits', async (req, res) => {
 });
 
 module.exports = router;
-
