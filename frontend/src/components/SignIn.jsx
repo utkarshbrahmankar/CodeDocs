@@ -29,7 +29,7 @@ function SignIn() {
         if (response.status === 200) {
             // If login successful, save token (if needed) and redirect
             localStorage.setItem('authToken', response.data.token);
-            navigate("/dashboard"); // Redirect to a dashboard or another protected page
+            navigate("/"); // Redirect to a dashboard or another protected page
         }
     } catch (error) {
         console.log(error);
