@@ -61,7 +61,7 @@ function Project() {
   if (error) return <p>Error: {error}</p>;
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex ">
       <aside className="w-1/4 bg-slate-950 border-4 border-slate-800 shadow-lg p-4 flex flex-col justify-between">
         <div className="mt-2">
           <h1 className="text-green-600 text-2xl text-center font-bold bg-slate-900 p-2 mb-6">Project Name</h1>
@@ -126,7 +126,9 @@ function Project() {
         </h1>
         
 
-        <MarkdownDisplay mdcontent={mdContent} />
+        <div className="overflow-y-auto h-[calc(100vh-10rem)] scrollbar-hide border-4 border-gray-300 mt-4 px-4">
+          <MarkdownDisplay mdcontent={mdContent} />
+        </div>
 
         <div className="flex justify-between mt-8">
           {currentStep > 1 && (

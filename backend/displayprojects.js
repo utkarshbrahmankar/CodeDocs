@@ -14,7 +14,7 @@ router.get('/allprojects', async (req, res) => {
 });
 
 
-router.post('/myprojects', verifyToken, async (req, res) => {
+router.get('/myprojects', verifyToken, async (req, res) => {
     try {
         const user = await User.findById(req.userId).populate('projects', 'name repo_id description');
         if (!user) {

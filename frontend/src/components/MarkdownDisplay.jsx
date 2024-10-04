@@ -55,8 +55,8 @@ const MarkdownDisplay = ({ mdcontent }) => {
   };
 
   return (
-    <div className="border-4 border-gray-300 mt-6">
-      <h1 className="text-2xl font-bold mb-4 text-green-400 text-center pt-12">Documentation</h1>
+    <div >
+      <h1 className="text-2xl font-bold mb-4 text-green-400 text-center pt-4">Documentation</h1>
       {/* Render Markdown with custom code block renderer */}
       <ReactMarkdown
         components={{

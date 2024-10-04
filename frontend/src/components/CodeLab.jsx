@@ -153,7 +153,7 @@ const CodeLab = () => {
           </div>
         </div>
 
-        <button
+        {/* <button
           onClick={() => {
             navigate("/addproject");
             console.log("Add tutorial button clicked");
@@ -175,7 +175,7 @@ const CodeLab = () => {
             />
           </svg>
           Add Tutorial
-        </button>
+        </button> */}
       </main>
     </div>
   );

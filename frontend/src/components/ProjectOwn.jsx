@@ -1,36 +1,98 @@
-import React, { useState } from "react";
+import React, { useState ,useEffect} from "react";
+import axios from "axios";
+import MarkdownDisplay from "./MarkdownDisplay"; 
+import { useParams } from "react-router-dom";
 
 function Project() {
   // State to track the current step/page
   const [currentStep, setCurrentStep] = useState(1);
-
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newStepTitle, setNewStepTitle] = useState("");
+  const [pages, setPages] = useState([]);
+  const [mdContent, setMdContent] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const { repo_id } = useParams();
   // Array of steps for sidebar and content
-  const steps = [
-    { title: "Before you begin", content: "This is the content for 'Before you begin'." },
-    { title: "Prompt design", content: "This is the content for 'Prompt design'." },
-    { title: "Update Gradle imports", content: "This is the content for 'Update Gradle imports'." },
-    { title: "Kotlin integration", content: "This is the content for 'Kotlin integration'." },
-    { title: "Conclusion", content: "This is the content for 'Conclusion'." }
-  ];
+  
+  const handleAddStep = async() => {
+    if (newStepTitle.trim()) {
+      try {
+        setShowAddForm(false); 
+        
+        const response = await axios.post('http://localhost:3001/api/project/addFile', {projectId:repo_id,filePath:newStepTitle},
+          {withCredentials: true,}
+        );
+        setPages([...pages, newStepTitle]);
+        setNewStepTitle(""); 
+        
+        alert('Data stored successfully!');
+      } catch (error) {
+        console.error('Error storing data:', error);
+        alert('Failed to store data');
+      }
+      
+    }
+  };
 
-  // Handlers for Next and Back buttons
   const handleNext = () => {
-    if (currentStep < steps.length) setCurrentStep(currentStep + 1);
+    if (currentStep < pages.length) setCurrentStep(currentStep + 1);
   };
 
   const handleBack = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1);
   };
 
+  useEffect(() => {
+    const fetchPages = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.post("http://localhost:3001/api/retrive/listpages", {
+          repo_id: repo_id,  
+        }, {
+          withCredentials: true,
+        });
+        setPages(response.data.pages);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPages();
+  }, [repo_id]);
+
+  useEffect(() => {
+    const fetchMdContent = async () => {
+      if (pages.length > 0) {
+        try {
+          const response = await axios.post("http://localhost:3001/api/project/getFileContent", 
+            { projectId: repo_id, filePath: pages[currentStep - 1] },  
+            {withCredentials: true,
+          });
+          console.log(response.data.content)
+          setMdContent(response.data.content);
+        } catch (error) {
+          setError(error.message);
+        }
+      }
+    };
+    fetchMdContent();
+  }, [currentStep, pages]);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
   return (
     <div className="min-h-screen flex">
       {/* Sidebar Navigation */}
-      <aside className="w-1/4 bg-slate-950 border-4 border-slate-800 shadow-lg p-4 flex flex-col justify-between">
+      <aside className="w-1/4 bg-slate-950 border-4 border-slate-800 shadow-lg p-4 flex flex-col justify-between relative">
        
         <div className="mt-2"> {/* Reduced margin */}
         <h1 className="text-green-600 text-2xl text-center font-bold bg-slate-900 p-2 mb-6">Project Name</h1>
           <ul className="space-y-2">
-            {steps.map((step, index) => (
+            {pages.map((step, index) => (
               <li
                 key={index}
                 className={`cursor-pointer p-2 rounded ${
@@ -40,7 +102,7 @@ function Project() {
                 }`}
                 onClick={() => setCurrentStep(index + 1)}
               >
-                {index + 1}. {step.title}
+                {index + 1}. {step}
               </li>
             ))}
           </ul>
@@ -66,8 +128,47 @@ function Project() {
             </svg>
             <span className="text-sm text-green-600">Written by John Doe</span>
           </div>
+          { showAddForm ? (
+              <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 z-10 flex items-center px-6 py-2 flex-col w-full max-w-xs">
+                <input
+                  type="text"
+                  value={newStepTitle}
+                  onChange={(e) => setNewStepTitle(e.target.value)}
+                  placeholder="Enter new page name"
+                  className="p-2 border border-gray-300 rounded mb-2 w-full"
+                />
+                <button
+                  onClick={handleAddStep}
+                  className="px-4 py-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none"
+                >
+                  Add Page
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setShowAddForm(true)}
+                className="absolute bottom-20 left-6 flex items-center px-2 py-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-4 w-4 mr-2"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
+                Add More
+              </button>
+            )
+          }
+
           <div className="flex items-center">
-            {/* Calendar SVG Icon */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -87,72 +188,40 @@ function Project() {
         </div>
       </aside>
 
-      {/* Main Content Area */}
       <main className="flex-1 bg-slate-900 p-8">
-        {/* Step Header */}
-        <h1 className="text-2xl text-green-500 font-bold mb-2">
-          {currentStep}. {steps[currentStep - 1].title}
+      <h1 className="text-2xl text-green-500 font-bold mb-2">
+          {currentStep}. {pages[currentStep - 1]}
         </h1>
-        <p className="text-gray-400 mb-4">{steps[currentStep - 1].content}</p>
+        
 
-        {/* Example Box (optional, you can conditionally show this if needed) */}
-        <div className="bg-gray-50 border border-gray-300 rounded p-4 mt-6">
-          <h3 className="font-semibold text-lg mb-2">Example:</h3>
-          <p className="text-gray-600">
-            This is an example content box. It can contain additional information related to the current step.
-          </p>
+        <div className="overflow-y-auto h-[calc(100vh-10rem)] scrollbar-hide border-4 border-gray-300 mt-4 px-4">
+          <MarkdownDisplay mdcontent={mdContent} />
         </div>
 
-        {/* Navigation Buttons */}
         <div className="flex justify-between mt-8">
           {currentStep > 1 && (
             <button className="px-4 py-2 rounded bg-gray-300 text-gray-800" onClick={handleBack}>
               Back
             </button>
           )}
-          {currentStep < steps.length && (
+          {currentStep < pages.length && (
             <button className="px-4 py-2 rounded bg-green-600 text-white" onClick={handleNext}>
               Next
             </button>
           )}
         </div>
 
-<button
-          onClick={() => {
-            navigate("/addproject");
-            console.log("Add tutorial button clicked");
-          }}
-          className="absolute bottom-6 right-8 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
-        >
-        
-          
-          Update File
-        </button>
-
         <button
           onClick={() => {
             navigate("/addproject");
             console.log("Add tutorial button clicked");
           }}
-          className="absolute bottom-20 left-6 flex items-center px-2 py-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
+          className="absolute top-6 right-8 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
         >
-          {/* Plus SVG Icon */}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-4 w-4 mr-2"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M12 4v16m8-8H4"
-            />
-          </svg>
-          Add More 
+          Update File
         </button>
+       
+        
       </main>
     </div>
   );
