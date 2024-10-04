@@ -5,6 +5,10 @@ import axios from "axios";
 const CodeLab = () => {
   const navigate = useNavigate();
 
+  const handleTutorialClick = () => {
+    navigate("/project");
+  };
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDomains, setSelectedDomains] = useState({
     AI: false,
@@ -130,7 +134,7 @@ const CodeLab = () => {
 
         {/* Tutorial Grid */}
         <div className="flex-1 overflow-y-auto">
-          <div className="px-12 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="px-12 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ">
             {loading ? (
               <p className="text-white">Loading tutorials...</p>
             ) : error ? (
@@ -138,7 +142,7 @@ const CodeLab = () => {
             ) : tutorials.length > 0 ? (
               tutorials.map((tutorial) => (
                 <div
-                  id={tutorial.repo_id}
+                  id={tutorial.repo_id} onClick={handleTutorialClick}
                   className="bg-white bg-opacity-10 backdrop-blur-md border border-gray-700 p-4 shadow-md rounded-lg transform transition duration-300 hover:scale-105 hover:shadow-lg"
                 >
                   <h3 className="text-xl text-green-500 font-bold mb-2">
