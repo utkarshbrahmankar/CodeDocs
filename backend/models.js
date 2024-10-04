@@ -7,16 +7,20 @@ const projectSchema = new Schema({
   name: {
     type: String,
     required: true,
-    unique: true,
+    unique: true
   },
-  repo_id:{
+  category: {
     type: String,
-    required:true,
-    unique:true,
+    required: true
   },
-  description:{
+  description: {
     type: String,
-    required: false,
+    required: false
+  },
+  repo_id: {
+    type: String,
+    required: true,
+    unique: true
   },
   category:{
     type: String,
@@ -24,10 +28,13 @@ const projectSchema = new Schema({
   },
   pages: [
     {
-      type: String, 
-    },
-  ],
+      type: String
+    }
+  ]
 });
+
+const Project = mongoose.model('Project', projectSchema);
+module.exports = { Project };
 
 
 const userSchema = new Schema({
@@ -60,6 +67,4 @@ userSchema.pre("save", async function (next) {
 });
 
 const User = mongoose.model("User", userSchema);
-const Project = mongoose.model("Project", projectSchema);
-
-module.exports = { User, Project };
+module.exports = { User };

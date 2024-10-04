@@ -99,7 +99,7 @@ function Colab() {
   const skipLogin = () => {
     setlogin(false);
     setusername("Guest"); // Set a default username when skipping login
-    setroomid("default-room"); // Set a default room id when skipping login
+    setroomid("-"); // Set a default room id when skipping login
   };
 
   // Function to handle joining room
@@ -183,7 +183,7 @@ function Colab() {
               Join Room
             </button>
             <span className="text-xs text-gray-500 mt-3">
-              {`Don't have an ID?{" "}`}
+              {`Don't have an ID?`}
               <h5
                 onClick={() => {
                   setroomid(uuidv4());

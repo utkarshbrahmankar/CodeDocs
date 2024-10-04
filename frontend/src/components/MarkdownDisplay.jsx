@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-//MarkdownDisplay.jsx
+// MarkdownDisplay.jsx
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import ReactMarkdown from 'react-markdown';
@@ -9,17 +9,29 @@ import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 const MarkdownDisplay = ({ mdcontent }) => {
   const [markdown, setMarkdown] = useState('');
+
   useEffect(() => {
     setMarkdown(mdcontent);
   }, [mdcontent]);
 
+  // Function to download markdown content as a .md file
+  const downloadMarkdownFile = () => {
+    const blob = new Blob([markdown], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'content.md';
+    link.click();
+    URL.revokeObjectURL(url); // Clean up
+  };
+
   // Function to display the "Copy to Clipboard" button and logic
   const renderCodeBlock = ({ node, inline, className, children, ...props }) => {
     const match = /language-(\w+)/.exec(className || '');
-    const codeContent = String(children).replace(/\n/, ''); // Get code content
+    const codeContent = String(children).replace(/\n$/, ''); // Trim trailing newline
 
     return !inline && match ? (
-      <div style={{ position: 'relative' }}>
+      <div className="relative mb-6">
         <SyntaxHighlighter
           style={materialDark}
           language={match[1]}
@@ -30,18 +42,8 @@ const MarkdownDisplay = ({ mdcontent }) => {
         </SyntaxHighlighter>
         <CopyToClipboard text={codeContent}>
           <button
-            style={{
-              position: 'absolute',
-              top: 10,
-              right: 10,
-              padding: '5px 10px',
-              background: '#4CAF50',
-              color: 'white',
-              border: 'none',
-              borderRadius: '5px',
-              cursor: 'pointer',
-            }}
-            onClick={() => alert('Code copied!')}
+            className="absolute top-2 right-2 bg-green-600 text-gray-300 px-3 py-1 rounded-md hover:bg-green-700 transition duration-200"
+            title="Copy to Clipboard"
           >
             Copy
           </button>
@@ -55,15 +57,35 @@ const MarkdownDisplay = ({ mdcontent }) => {
   };
 
   return (
-    <ReactMarkdown
-      components={{
-        code: renderCodeBlock, // Use custom code renderer
-      }}
-    >
-      {markdown}
-    </ReactMarkdown>
+    <div>
+      {/* Render Markdown with custom code block renderer */}
+      <ReactMarkdown
+        components={{
+          code: renderCodeBlock,
+        }}
+      >
+        {markdown}
+      </ReactMarkdown>
+
+      {/* Button to download the markdown file */}
+      <button
+        onClick={downloadMarkdownFile}
+        style={{
+          marginTop: '20px',
+          padding: '10px 15px',
+          background: '#007BFF',
+          color: 'white',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer',
+        }}
+      >
+        Download Markdown File
+      </button>
+    </div>
   );
 };
+
 MarkdownDisplay.propTypes = {
   mdcontent: PropTypes.string.isRequired,
 };
