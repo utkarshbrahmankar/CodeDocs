@@ -16,6 +16,7 @@ function Register() {
   const handleRegisterClick = () => {
     navigate("/register");
   };
+
   const handleLoginClick = () => {
     navigate("/login");
   };
@@ -31,7 +32,7 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:3001/api/register', {
+      const response = await axios.post('http://localhost:3001/api/auth/register', {
         username,
         email,
         password

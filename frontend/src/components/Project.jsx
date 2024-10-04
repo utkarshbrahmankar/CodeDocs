@@ -98,7 +98,7 @@ function Project() {
                 d="M15.75 9V5.25a3.75 3.75 0 00-7.5 0V9M6 11.25V19.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 19.5v-8.25M9.75 14.25h4.5"
               />
             </svg>
-            <span className="text-sm text-green-600">Written by John Doe</span>
+            <span className="text-sm text-green-600">Written by Pratik Patil</span>
           </div>
           <div className="flex items-center">
             <svg
@@ -115,7 +115,7 @@ function Project() {
                 d="M8.25 3v1.5m7.5-1.5V4.5m-7.5 0h7.5m-7.5 0H5.25A2.25 2.25 0 003 6.75v12A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75v-12A2.25 2.25 0 0018.75 4.5h-2.25m-7.5 0V3m7.5 9H9"
               />
             </svg>
-            <span className="text-sm text-green-600">Last updated: Oct 2, 2024</span>
+            <span className="text-sm text-green-600">Last updated: Oct 4, 2024</span>
           </div>
         </div>
       </aside>
