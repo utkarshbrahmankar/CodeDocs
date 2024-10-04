@@ -8,8 +8,6 @@ function Project() {
   const steps = [
     { title: "Before you begin", content: "This is the content for 'Before you begin'." },
     { title: "Prompt design", content: "This is the content for 'Prompt design'." },
-    { title: "Code checkout", content: "This is the content for 'Code checkout'." },
-    { title: "Set up your Firebase project", content: "This is the content for 'Set up your Firebase project'." },
     { title: "Update Gradle imports", content: "This is the content for 'Update Gradle imports'." },
     { title: "Kotlin integration", content: "This is the content for 'Kotlin integration'." },
     { title: "Conclusion", content: "This is the content for 'Conclusion'." }
@@ -124,7 +122,7 @@ function Project() {
             navigate("/addproject");
             console.log("Add tutorial button clicked");
           }}
-          className="absolute bottom-6 right-52 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
+          className="absolute bottom-6 right-8 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
         >
         
           
@@ -136,12 +134,12 @@ function Project() {
             navigate("/addproject");
             console.log("Add tutorial button clicked");
           }}
-          className="absolute bottom-6 right-6 flex items-center px-4 py-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-200"
+          className="absolute bottom-20 left-6 flex items-center px-2 py-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
         >
           {/* Plus SVG Icon */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6 mr-2"
+            className="h-4 w-4 mr-2"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -153,7 +151,7 @@ function Project() {
               d="M12 4v16m8-8H4"
             />
           </svg>
-          Add More Files
+          Add More 
         </button>
       </main>
     </div>
