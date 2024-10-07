@@ -1,6 +1,4 @@
-/* eslint-disable react/prop-types */
-/* eslint-disable no-unused-vars */
-// CodeEditor.jsx
+
 import React, { useEffect, useState } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { oneDark } from "@codemirror/theme-one-dark";
@@ -22,7 +20,7 @@ const CodeEditor = ({ username, roomid }) => {
   const [language, setLanguage] = useState("cpp");
   const [output, setOutput] = useState("Run Your Code......");
   const [loading, setLoading] = useState(false);
-  const [docLoading, setDocLoading] = useState(false); // New state for documentation generation loading
+  const [docLoading, setDocLoading] = useState(false); 
   const [toastMessage, setToastMessage] = useState(null);
   const [mdcontent, setmdcontent] = useState("");
 
@@ -104,7 +102,7 @@ const CodeEditor = ({ username, roomid }) => {
   return (
     <>
       <div className="container">
-        {/* Toast Notification */}
+       
         {toastMessage && (
           <div
             className={`fixed top-5 right-5 bg-${
@@ -131,7 +129,7 @@ const CodeEditor = ({ username, roomid }) => {
           </p>
         </div>
         <div className="flex flex-col lg:flex-row gap-6">
-          {/* Code Editor Section */}
+         
           <div className="flex-1">
             <div className="mb-4">
               <select
@@ -174,7 +172,7 @@ const CodeEditor = ({ username, roomid }) => {
             </div>
           </div>
 
-          {/* Output Section */}
+         
           <div className="flex-1 flex flex-col">
             <div className="flex gap-4 mb-4">
               <button
@@ -207,7 +205,7 @@ const CodeEditor = ({ username, roomid }) => {
                   "Run Code"
                 )}
               </button>
-              {/* New "Generate Documentation" Button */}
+             
               <button
                 onClick={handleSubmit}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-200 flex items-center justify-center"
@@ -252,7 +250,7 @@ const CodeEditor = ({ username, roomid }) => {
       </div>
 
       <div>
-        {/* Markdown Display Section */}
+        
         {mdcontent ? <MarkdownDisplay mdcontent={mdcontent} /> : ""}
       </div>
     </>

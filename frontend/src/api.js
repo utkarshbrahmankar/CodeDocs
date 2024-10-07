@@ -1,5 +1,4 @@
-/* eslint-disable no-unused-vars */
-// api.js
+
 import axios from 'axios';
 import { LANGUAGE_VERSIONS } from './constants'; 
 

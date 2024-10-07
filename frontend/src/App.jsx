@@ -8,6 +8,7 @@ import Register from './components/Register.jsx';
 import ProjectForm from './components/ProjectForm.jsx';
 import Project from './components/Project.jsx';
 import ProjectOwn from './components/ProjectOwn.jsx';
+import Myproject from './components/myproject.jsx'
 
 function App() {
   return (
@@ -22,8 +23,9 @@ function App() {
         <Route path="/login" element={<SignIn />} />
         <Route path="/register" element={<Register/>}/>
         <Route path="/addproject" element={<ProjectForm />} />
-        <Route path="/project" element={<Project />} />
-        <Route path="/projectown" element={<ProjectOwn />} />
+        <Route path="/project/:repo_id" element={<Project />} />
+        <Route path="/projectown/:repo_id" element={<ProjectOwn />} />
+        <Route path="/myproject" element={<Myproject />} />
       </Routes>
     </Router>
     </>

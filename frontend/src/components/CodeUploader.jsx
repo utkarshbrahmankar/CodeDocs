@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import axios from "axios";
 import MarkdownDisplay from "./MarkdownDisplay";
@@ -10,16 +9,16 @@ function CodeUploader() {
   const [mdcontent, setmdcontent] = useState("");
   const [isUploading, setIsUploading] = useState(false);
 
-  // Handle textarea change
+  
   const handleTextChange = (event) => {
     setCodeText(event.target.value);
-    setSelectedFile(null); // Clear any selected file when text is entered
+    setSelectedFile(null); 
   };
   const handlepromptChange = (event) => {
-    setextraPrompt(event.target.value); // Clear any selected file when text is entered
+    setextraPrompt(event.target.value);
   };
 
-  // Handle file selection
+  
   const handleFileChange = (event) => {
     const file = event.target.files[0];
     if (file) {
@@ -44,10 +43,10 @@ function CodeUploader() {
     console.log("handleSubmit");
   
     try {
-      // Assuming extraPrompt is a state or variable available in your component
+     
       const payload = {
         code: codeText,
-        extraPrompt: extraPrompt // Add extraPrompt to the payload
+        extraPrompt: extraPrompt 
       };
       
       const headers = { "Content-Type": "application/json" };
@@ -82,7 +81,7 @@ function CodeUploader() {
               Paste your code or upload a file to generate documentation.
             </p>
             <div className="flex flex-col w-full justify-center items-center">
-              {/* Textarea */}
+             
               <div className="relative mb-4 w-full">
                 <label
                   htmlFor="code-textarea"
@@ -108,7 +107,7 @@ function CodeUploader() {
                 ></textarea>
               </div>
 
-              {/* File Upload */}
+            
               <div className="mb-4 w-full">
                 <label
                   htmlFor="file-upload"
@@ -119,7 +118,7 @@ function CodeUploader() {
                 <input
                   type="file"
                   id="file-upload"
-                  accept=".js,.jsx,.ts,.tsx,.py,.java,.c,.cpp,.txt" // Adjust file types as needed
+                  accept=".js,.jsx,.ts,.tsx,.py,.java,.c,.cpp,.txt" 
                   onChange={handleFileChange}
                   className="block w-1/3 justify-center text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none focus:border-green-500"
                 />
@@ -133,7 +132,7 @@ function CodeUploader() {
                 )}
               </div>
 
-              {/* Submit Button */}
+             
               <button
                 onClick={handleSubmit}
                 className="inline-flex text-white bg-green-500 border-0 py-2 px-6 focus:outline-none hover:bg-green-600 rounded text-lg"
