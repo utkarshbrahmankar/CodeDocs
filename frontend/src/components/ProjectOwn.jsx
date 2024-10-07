@@ -12,7 +12,9 @@ function Project() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { repo_id } = useParams();
-  
+  const handleMarkdownChange = (e) => {
+    setMdContent(e.target.value);
+  };
   const handleAddStep = async() => {
     if (newStepTitle.trim()) {
       try {
@@ -78,6 +80,21 @@ function Project() {
     };
     fetchMdContent();
   }, [currentStep, pages]);
+
+  const updatepage = async () => {
+    console.log("hit")
+      try {
+        const response = await axios.put("http://localhost:3001/api/project/updateFile", 
+          { projectId: repo_id, filePath: pages[currentStep - 1],content:mdContent },  
+          {withCredentials: true,
+        });
+        alert('Data stored successfully!');
+      } catch (error) {
+        console.log('errorhit')
+        setError(error.message);
+      }
+    
+  };
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
@@ -187,11 +204,19 @@ function Project() {
       <h1 className="text-2xl text-green-500 font-bold mb-2">
           {currentStep}. {pages[currentStep - 1]}
         </h1>
+    
+          <div className="overflow-y-auto h-[calc(100vh-10rem)] scrollbar-hide border-4 border-gray-300 mt-4 px-4">
+              <textarea
+                      value={mdContent}
+                      onChange={handleMarkdownChange}
+                      className="w-full h-full"
+              />
+          </div>
+          <div className="overflow-y-auto h-[calc(100vh-10rem)] scrollbar-hide border-4 border-gray-300 mt-4 px-4">
+            <MarkdownDisplay mdcontent={mdContent} />
+          </div>
+       
         
-
-        <div className="overflow-y-auto h-[calc(100vh-10rem)] scrollbar-hide border-4 border-gray-300 mt-4 px-4">
-          <MarkdownDisplay mdcontent={mdContent} />
-        </div>
 
         <div className="flex justify-between mt-8">
           {currentStep > 1 && (
@@ -207,10 +232,7 @@ function Project() {
         </div>
 
         <button
-          onClick={() => {
-            navigate("/addproject");
-            console.log("Add tutorial button clicked");
-          }}
+          onClick={updatepage}
           className="absolute top-6 right-8 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
         >
           Update File
