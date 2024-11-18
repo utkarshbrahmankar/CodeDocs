@@ -1,4 +1,4 @@
-import React, { useState ,useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import MarkdownDisplay from "./MarkdownDisplay"; 
 import { useParams } from "react-router-dom";
@@ -12,17 +12,22 @@ function Project() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { repo_id } = useParams();
+
   const handleMarkdownChange = (e) => {
     setMdContent(e.target.value);
   };
-  const handleAddStep = async() => {
+
+  const handleAddStep = async () => {
     if (newStepTitle.trim()) {
       try {
         setShowAddForm(false); 
         
-        const response = await axios.post('http://localhost:3001/api/project/addFile', {projectId:repo_id,filePath:newStepTitle},
-          {withCredentials: true,}
-        );
+        const response = await axios.post('http://localhost:3001/api/project/addFile', {
+          projectId: repo_id,
+          filePath: newStepTitle
+        }, {
+          withCredentials: true,
+        });
         setPages([...pages, newStepTitle]);
         setNewStepTitle(""); 
         
@@ -68,9 +73,12 @@ function Project() {
       if (pages.length > 0) {
         try {
           const response = await axios.post("http://localhost:3001/api/project/getFileContent", 
-            { projectId: repo_id, filePath: pages[currentStep - 1] },  
-            {withCredentials: true,
-          });
+            { 
+              projectId: repo_id, 
+              filePath: pages[currentStep - 1] 
+            },  
+            { withCredentials: true }
+          );
           console.log(response.data.content)
           setMdContent(response.data.content);
         } catch (error) {
@@ -79,15 +87,19 @@ function Project() {
       }
     };
     fetchMdContent();
-  }, [currentStep, pages]);
+  }, [currentStep, pages, repo_id]);
 
-  const updatepage = async () => {
+  const updatePage = async () => {
     console.log("hit")
       try {
         const response = await axios.put("http://localhost:3001/api/project/updateFile", 
-          { projectId: repo_id, filePath: pages[currentStep - 1],content:mdContent },  
-          {withCredentials: true,
-        });
+          { 
+            projectId: repo_id, 
+            filePath: pages[currentStep - 1],
+            content: mdContent 
+          },  
+          { withCredentials: true }
+        );
         alert('Data stored successfully!');
       } catch (error) {
         console.log('errorhit')
@@ -96,15 +108,25 @@ function Project() {
     
   };
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
+  const handleDownload = () => {
+    const element = document.createElement("a");
+    const file = new Blob([mdContent], { type: "text/markdown" });
+    element.href = URL.createObjectURL(file);
+    element.download = `${pages[currentStep - 1]}.md`;
+    document.body.appendChild(element); // Required for Firefox
+    element.click();
+    document.body.removeChild(element);
+  };
+
+  if (loading) return <p className="text-center mt-10">Loading...</p>;
+  if (error) return <p className="text-center mt-10 text-red-500">Error: {error}</p>;
 
   return (
-    <div className="min-h-screen flex">
-      <aside className="w-1/4 bg-slate-950 border-4 border-slate-800 shadow-lg p-4 flex flex-col justify-between relative">
-       
+    <div className="flex min-h-screen bg-slate-900">
+      {/* Sidebar */}
+      <aside className="w-64 h-screen fixed top-0 left-0 bg-slate-950 border-r-4 border-slate-800 shadow-lg p-4 overflow-y-auto flex flex-col justify-between">
         <div className="mt-2"> 
-        <h1 className="text-green-600 text-2xl text-center font-bold bg-slate-900 p-2 mb-6">Project Name</h1>
+          <h1 className="text-green-600 text-2xl text-center font-bold bg-slate-900 p-2 mb-6">Project Name</h1>
           <ul className="space-y-2">
             {pages.map((step, index) => (
               <li
@@ -120,9 +142,55 @@ function Project() {
               </li>
             ))}
           </ul>
+          
+        
         </div>
 
-        <div className="mt-0 text-gray-400">
+        {/* Author and Last Updated Section */}
+        <div className="mt-0 text-gray-800">
+            {/* Add More Button/Form - Positioned Above Author Section */}
+            <div className="mt-4">
+            { showAddForm ? (
+                <div className="flex flex-col items-center px-6 py-2">
+                  <input
+                    type="text"
+                    value={newStepTitle}
+                    onChange={(e) => setNewStepTitle(e.target.value)}
+                    placeholder="Enter new page name"
+                    className="p-2 border border-gray-300 rounded mb-2 w-full"
+                  />
+                  <button
+                    onClick={handleAddStep}
+                    className="px-4 py-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none"
+                  >
+                    Add Page
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={() => setShowAddForm(true)}
+                  className="flex mb-4 items-center px-2 py-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-4 w-4 mr-2"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M12 4v16m8-8H4"
+                    />
+                  </svg>
+                  Add More
+                </button>
+              )
+            }
+          </div>
+          
           <div className="flex items-center mb-2">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -140,47 +208,8 @@ function Project() {
             </svg>
             <span className="text-sm text-green-600">Written by John Doe</span>
           </div>
-          { showAddForm ? (
-              <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 z-10 flex items-center px-6 py-2 flex-col w-full max-w-xs">
-                <input
-                  type="text"
-                  value={newStepTitle}
-                  onChange={(e) => setNewStepTitle(e.target.value)}
-                  placeholder="Enter new page name"
-                  className="p-2 border border-gray-300 rounded mb-2 w-full"
-                />
-                <button
-                  onClick={handleAddStep}
-                  className="px-4 py-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none"
-                >
-                  Add Page
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => setShowAddForm(true)}
-                className="absolute bottom-20 left-6 flex items-center px-2 py-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-4 w-4 mr-2"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
-                Add More
-              </button>
-            )
-          }
 
-          <div className="flex items-center">
+          <div className="flex items-center mt-4">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -200,24 +229,49 @@ function Project() {
         </div>
       </aside>
 
-      <main className="flex-1 bg-slate-900 p-8">
-      <h1 className="text-2xl text-green-500 font-bold mb-2">
-          {currentStep}. {pages[currentStep - 1]}
-        </h1>
-    
-          <div className="overflow-y-auto h-[calc(100vh-10rem)] scrollbar-hide border-4 border-gray-300 mt-4 px-4">
-              <textarea
-                      value={mdContent}
-                      onChange={handleMarkdownChange}
-                      className="w-full h-full"
-              />
+      {/* Main Content */}
+      <main className="ml-64 flex-1 flex flex-col p-8 border-l-4 border-slate-800 overflow-y-auto relative">
+        <div className="flex justify-between items-center mb-4">
+          <h1 className="text-2xl text-green-500 font-bold">
+            {currentStep}. {pages[currentStep - 1]}
+          </h1>
+         
+         <div className="flex space-x-4"> 
+          <button
+            className="flex items-center px-4 py-2 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-600 transition duration-200"
+          >
+            Delete File
+          </button>
+          <button
+            onClick={updatePage}
+            className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-200"
+          >
+            Update File
+          </button>
+          
           </div>
-          <div className="overflow-y-auto h-[calc(100vh-10rem)] scrollbar-hide border-4 border-gray-300 mt-4 px-4">
-            <MarkdownDisplay mdcontent={mdContent} />
-          </div>
-       
+         
+        </div>
         
+        {/* Editor and Preview */}
+        <div className="flex-1 flex space-x-4">
+          {/* Markdown Editor */}
+          <div className="w-1/2 h-full flex flex-col">
+            <textarea
+              value={mdContent}
+              onChange={handleMarkdownChange}
+              className="flex-1 p-4 border-2 border-gray-600 rounded-md resize-none bg-slate-800 text-white" placeholder="Write your markdown here..."
+            />
+          </div>
 
+          {/* Markdown Preview */}
+       <div className="w-1/2 h-full p-4 border-2 border-gray-600 bg-slate-800 rounded-md flex flex-col overflow-y-auto overflow-x-hidden break-all">
+  <MarkdownDisplay mdcontent={mdContent} />
+</div>
+
+        </div>
+
+        {/* Navigation Buttons */}
         <div className="flex justify-between mt-8">
           {currentStep > 1 && (
             <button className="px-4 py-2 rounded bg-gray-300 text-gray-800" onClick={handleBack}>
@@ -231,14 +285,27 @@ function Project() {
           )}
         </div>
 
-        <button
-          onClick={updatepage}
-          className="absolute top-6 right-8 flex items-center px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-200"
+        {/* Download Markdown Button */}
+        {/* <button
+          onClick={handleDownload}
+          className="absolute bottom-8 right-40 flex items-center px-4 py-2 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 transition duration-200"
         >
-          Update File
-        </button>
-       
-        
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-5 w-5 mr-2"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 12l5 5m0 0l5-5m-5 5V4"
+            />
+          </svg>
+          Download Markdown
+        </button> */}
       </main>
     </div>
   );

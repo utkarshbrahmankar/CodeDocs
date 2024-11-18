@@ -27,7 +27,7 @@ const MarkdownDisplay = ({ mdcontent }) => {
     const codeContent = String(children).replace(/\n$/, ""); 
 
     return !inline && match ? (
-      <div className="relative mb-6">
+      <div className="relative mb-6 ">
         <SyntaxHighlighter
           style={materialDark}
           language={match[1]}
@@ -54,7 +54,7 @@ const MarkdownDisplay = ({ mdcontent }) => {
 
   return (
     <div >
-      <h1 className="text-2xl font-bold mb-4 text-green-400 text-center pt-4">Documentation</h1>
+      <h1 className="text-2xl font-bold mb-4 text-green-400 text-center pt-4 ">Documentation</h1>
     
       <ReactMarkdown
         components={{
